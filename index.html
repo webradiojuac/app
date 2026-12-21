@@ -766,6 +766,18 @@
   .tarja-txt small{font-size:11.5px}
   .tarja-txt b{font-size:19.5px}
   .tarja-txt span{font-size:14px}
+
+  /* Ícones bem maiores e tarja em tamanho banner */
+  .round-btn{flex-basis:142px}
+  .round-btn .circle{width:120px;height:120px;border-radius:26px}
+  .round-btn .circle svg{width:62px;height:62px}
+  .round-btn>span:last-child{font-size:16px}
+  .tarja{padding:16px 16px 12px}
+  .tarja-link{gap:16px}
+  .tarja-link img{width:170px;height:170px;border-radius:18px}
+  .tarja-txt small{font-size:12.5px}
+  .tarja-txt b{font-size:23px;-webkit-line-clamp:3}
+  .tarja-txt span{font-size:15.5px;white-space:normal}
 </style>
 </head>
 <body>
@@ -4048,7 +4060,7 @@ var ANIVERSARIANTES = [
     if (row.scrollLeft >= max) {
       row.scrollTo({left:0, behavior:"smooth"});
     } else {
-      row.scrollBy({left:122, behavior:"smooth"});
+      row.scrollBy({left:146, behavior:"smooth"});
     }
   }, 2600);
 })();
