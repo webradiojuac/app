@@ -778,6 +778,12 @@
   .tarja-txt small{font-size:12.5px}
   .tarja-txt b{font-size:23px;-webkit-line-clamp:3}
   .tarja-txt span{font-size:15.5px;white-space:normal}
+
+  /* Letras da tarja maiores, o quanto couber */
+  .tarja-txt small{font-size:13px}
+  .tarja-txt b{font-size:26px;line-height:1.18}
+  .tarja-txt span{font-size:16.5px;line-height:1.3;white-space:normal;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -4039,6 +4045,22 @@ var ANIVERSARIANTES = [
   link.addEventListener("pointerdown", function(){ pausaAte = Date.now() + 12000; }, {passive:true});
   var cta = document.getElementById("cadastroCta");
   if (cta) cta.addEventListener("click", function(){ var b = document.getElementById("cadastroOpen"); if (b) b.click(); });
+  var arrX = null, arrastou = false;
+  link.addEventListener("pointerdown", function(e){ arrX = e.clientX; arrastou = false; }, {passive:true});
+  link.addEventListener("pointermove", function(e){
+    if (arrX === null) return;
+    var dx = e.clientX - arrX;
+    if (Math.abs(dx) > 45){
+      arrastou = true;
+      mostrar(idx + (dx < 0 ? 1 : -1));
+      arrX = e.clientX;
+      pausaAte = Date.now() + 12000;
+    }
+  }, {passive:true});
+  link.addEventListener("pointerup", function(){ arrX = null; }, {passive:true});
+  link.addEventListener("click", function(e){
+    if (arrastou){ e.preventDefault(); e.stopPropagation(); arrastou = false; }
+  }, true);
   mostrar(0);
   setInterval(function(){ if (Date.now() < pausaAte || document.hidden) return; mostrar(idx + 1); }, 6000);
 })();
