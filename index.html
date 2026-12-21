@@ -26,16 +26,16 @@
     --shadow:0 10px 28px rgba(6,40,61,.13),0 2px 6px rgba(6,40,61,.08);
     --shadow-sm:0 4px 14px rgba(6,40,61,.10),0 1px 3px rgba(6,40,61,.07);
   }
-  body{margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:#c3d2e0}
-  .app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;
+  html,body{overflow-x:hidden}body{margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:#c3d2e0}
+  .app{max-width:680px;width:100%;margin:0 auto;min-height:100dvh;position:relative;
     background:linear-gradient(180deg,#f6f9fc 0%,var(--bg) 340px,#e7eef6 100%);
     box-shadow:0 0 44px rgba(6,40,61,.28);display:flex;flex-direction:column}
   main{flex:1;padding:18px 18px calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 
   /* Topo */
   .brand{display:flex;align-items:center;gap:11px;margin:0 0 18px}
-  .brand .mark{width:84px;height:84px;flex:none;border-radius:18px;overflow:hidden;
-    border:1px solid rgba(6,40,61,.18);box-shadow:var(--shadow-sm)}
+  .brand .mark{width:96px;height:96px;flex:none;border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow-sm)}
   .brand .mark img{width:100%;height:100%;object-fit:cover;display:block}
   .brand .name{line-height:1.05;min-width:0;flex:1}
   .brand .name small{display:block;font-size:11.5px;font-weight:800;color:var(--blue);
@@ -861,7 +861,7 @@
       </button>
 
       <div class="saint">
-        <img src="assets/img/img-016.jpg" alt="Ilustração em vitral de uma santa de manto azul em oração, com auréola dourada e pomba branca">
+        <img src="assets/img/img-016.jpg" alt="Vitral com pomba branca e auréola dourada, ilustração do Santo do Dia">
         <div class="info">
           <small id="saintDate">SANTO DO DIA</small>
           <h3 id="saintName">Santo do dia</h3>
@@ -4060,6 +4060,28 @@ anivAgendar();
 </script>
 
 <script>
+
+/* Fileira de ícones girando sozinha, como no site: avança um ícone a cada
+   2,6s e volta ao início no fim; pausa quando a pessoa toca ou arrasta. */
+(function(){
+  var row = document.getElementById("swipeRow");
+  if (!row) return;
+  var pausaAte = 0;
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){
+    row.addEventListener(ev, function(){ pausaAte = Date.now() + 6000; }, {passive:true});
+  });
+  setInterval(function(){
+    if (Date.now() < pausaAte || document.hidden) return;
+    var max = row.scrollWidth - row.clientWidth - 8;
+    if (max <= 0) return;
+    if (row.scrollLeft >= max) {
+      row.scrollTo({left:0, behavior:"smooth"});
+    } else {
+      row.scrollBy({left:86, behavior:"smooth"});
+    }
+  }, 2600);
+})();
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW nao registrado:', e); });
