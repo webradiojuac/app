@@ -742,6 +742,12 @@
     font-size:16px;font-weight:800;color:#fff;padding:14px 16px;border-radius:16px;
     background:linear-gradient(140deg,#12a150,#0b7a3e);box-shadow:var(--shadow-sm)}
   .cadastro-cta:active{transform:scale(.99)}
+
+  /* Tela estática: sem rolagem, sem faixa vazia embaixo */
+  html,body{height:100%;overscroll-behavior:none}
+  body{overflow:hidden}
+  .app{height:100dvh;min-height:0;overflow:hidden}
+  main{padding-bottom:10px}
 </style>
 </head>
 <body>
