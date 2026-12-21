@@ -3594,6 +3594,12 @@ cadastroPanel.addEventListener("click", function(e){
 </script>
 
 <script>
+/* Painéis fora da área ampliada (zoom) do aplicativo: assim eles abrem
+   na tela inteira e a rolagem interna funciona até o começo e o fim. */
+document.querySelectorAll('[id$="Panel"]').forEach(function(p){
+  document.body.appendChild(p);
+});
+
 var SANTOS = {
 "01-01":["Santa Maria, Mãe de Deus","No primeiro dia do ano, a Igreja celebra Maria como Mãe de Deus e Rainha da Paz. É dia de começar o ano sob a proteção dela."],
 "01-02":["São Basílio e São Gregório","Dois grandes amigos e bispos do século IV que defenderam a fé e ajudaram os pobres. São mestres da Igreja do Oriente."],
