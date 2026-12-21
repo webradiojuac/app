@@ -748,6 +748,12 @@
   body{overflow:hidden}
   .app{height:100dvh;min-height:0;overflow:hidden}
   main{padding-bottom:10px}
+
+  /* Ícones da fileira maiores, para ler melhor */
+  .round-btn{flex-basis:102px}
+  .round-btn .circle{width:82px;height:82px;border-radius:20px}
+  .round-btn .circle svg{width:42px;height:42px}
+  .round-btn>span:last-child{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -4029,7 +4035,7 @@ var ANIVERSARIANTES = [
     if (row.scrollLeft >= max) {
       row.scrollTo({left:0, behavior:"smooth"});
     } else {
-      row.scrollBy({left:86, behavior:"smooth"});
+      row.scrollBy({left:106, behavior:"smooth"});
     }
   }, 2600);
 })();
