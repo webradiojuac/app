@@ -3,7 +3,7 @@
    Só tratamos pedidos do próprio site do app (mesma origem).
    Qualquer pedido para outro domínio — streaming, WhatsApp, YouTube,
    redes sociais — passa direto, sem o service worker tocar. */
-var CACHE = 'juac-app-v11';
+var CACHE = 'juac-app-v12';
 var CORE = [
   './',
   'index.html',
