@@ -645,19 +645,19 @@
   [hidden]{display:none!important}
 
   /* Mateusinho */
-  #mateusinho{position:fixed;right:max(14px,calc(50% - 226px));
+  #mateusinho{position:fixed;right:max(14px,calc(50% - 326px));
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     z-index:30;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;
     display:flex;flex-direction:column;align-items:center;gap:5px}
-  #mateusinho .ball{width:66px;height:66px;border-radius:50%;background:#dcebf7;
-    border:2.5px solid #fff;box-shadow:0 12px 26px rgba(6,40,61,.34);display:block;overflow:hidden}
+  #mateusinho .ball{width:150px;height:150px;border-radius:50%;background:#dcebf7;
+    border:4px solid #fff;box-shadow:0 12px 26px rgba(6,40,61,.34);display:block;overflow:hidden}
   #mateusinho .ball img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;border-radius:50%}
-  #mateusinho span{font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#fff;
-    background:linear-gradient(155deg,var(--navy-2),var(--navy));padding:3px 12px;border-radius:999px;
+  #mateusinho span{font-size:16.5px;font-weight:800;letter-spacing:.02em;color:#fff;
+    background:linear-gradient(155deg,var(--navy-2),var(--navy));padding:5px 16px;border-radius:999px;
     box-shadow:0 5px 14px rgba(6,40,61,.32)}
   /* Mateusinho: conversa que responde buscando no Catecismo salvo no aplicativo */
-  #mateusChat{position:fixed;right:max(14px,calc(50% - 226px));
-    bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  #mateusChat{position:fixed;right:max(14px,calc(50% - 326px));
+    bottom:calc(208px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     z-index:31;width:min(348px,calc(100vw - 28px));height:min(500px,calc(100dvh - 150px));
     background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
     display:flex;flex-direction:column;box-shadow:0 20px 44px rgba(6,40,61,.34)}
@@ -721,6 +721,27 @@
 @media (min-width:700px){.app{zoom:1.15}}
 @media (min-width:820px){.app{zoom:1.3}}
 @media (min-width:940px){.app{zoom:1.45}}
+
+  /* Tarja de destaques: passa sozinha, intercalando rádio e notícias */
+  .tarja{margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow-sm);padding:10px 12px 8px}
+  .tarja-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    transition:opacity .22s ease}
+  .tarja-link.trocando{opacity:0}
+  .tarja-link img{width:62px;height:62px;flex:none;border-radius:14px;object-fit:cover;display:block}
+  .tarja-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .tarja-txt small{font-size:10.5px;font-weight:800;letter-spacing:.09em;color:var(--blue)}
+  .tarja-txt b{font-size:16.5px;font-weight:800;color:var(--navy);line-height:1.22;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tarja-txt span{font-size:12.5px;font-weight:600;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tarja-dots{display:flex;gap:5px;justify-content:center;margin-top:8px}
+  .tarja-dots i{width:6px;height:6px;border-radius:99px;background:#c9d8e4;transition:all .3s}
+  .tarja-dots i.on{width:18px;background:var(--blue)}
+  .cadastro-cta{margin-top:12px;width:100%;border:none;cursor:pointer;font-family:inherit;
+    font-size:16px;font-weight:800;color:#fff;padding:14px 16px;border-radius:16px;
+    background:linear-gradient(140deg,#12a150,#0b7a3e);box-shadow:var(--shadow-sm)}
+  .cadastro-cta:active{transform:scale(.99)}
 </style>
 </head>
 <body>
@@ -871,16 +892,19 @@
         <span><b>Secretária Eletrônica</b><small>Grave seu recado aqui no aplicativo: peça música, mande alô ou faça sua pergunta.</small></span>
       </button>
 
-      <div class="aniv" id="anivCard">
-        <div class="aniv-head">
-          <span class="cake" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16"/><path d="M5 20.5v-5A1.5 1.5 0 0 1 6.5 14h11A1.5 1.5 0 0 1 19 15.5v5"/><path d="M5 17h14"/><path d="M12 14v-3.5M8 14v-2M16 14v-2"/><circle cx="12" cy="8.6" r="1.1"/><circle cx="8" cy="10.1" r="1.1"/><circle cx="16" cy="10.1" r="1.1"/></svg></span>
-          <div>
-            <h3>Sócios Aniversariantes do Mês</h3>
-            <p class="mes" id="anivMes"></p>
-          </div>
-        </div>
-        <div id="anivCorpo"></div>
+      <div class="tarja" aria-label="Destaques da Web Rádio Juac">
+        <a class="tarja-link" id="tarjaLink" href="#" rel="noopener">
+          <img id="tarjaFoto" src="assets/img/img-016.jpg" alt="">
+          <span class="tarja-txt">
+            <small id="tarjaKicker">SANTO DO DIA</small>
+            <b id="tarjaTitulo">Santo do dia</b>
+            <span id="tarjaSub"></span>
+          </span>
+        </a>
+        <div class="tarja-dots" id="tarjaDots" aria-hidden="true"></div>
       </div>
+      <button class="cadastro-cta" id="cadastroCta" type="button">🎉 Faça seu cadastro de sócio e apareça aqui</button>
+      
 
       
 
@@ -3489,7 +3513,8 @@ cadSend.addEventListener("click", function(){
   var cidade = cadCidade.value.trim();
   var nasc = cadNascimento.value;
   if (!cadFotoB64){ cadStatus.textContent = "Escolha sua foto para completar o cadastro."; return; }
-  if (nome.length < 3){ cadStatus.textContent = "Escreva seu nome completo."; cadNome.focus(); return; }
+  if (nome.length < 3){ ca
+dStatus.textContent = "Escreva seu nome completo."; cadNome.focus(); return; }
   if (!cidade){ cadStatus.textContent = "Escreva sua cidade."; cadCidade.focus(); return; }
   if (!nasc){ cadStatus.textContent = "Escolha sua data de nascimento."; cadNascimento.focus(); return; }
   cadSend.disabled = true;
@@ -3524,155 +3549,463 @@ cadastroPanel.addEventListener("click", function(e){
   if (e.target === cadastroPanel) cadFechar();
 });
 
-/* Sócios Aniversariantes do Mês: carrossel automático na tela inicial,
-   estilo stories do Instagram (passa sozinho, com barrinhas no topo).
-   A lista vem dos cadastros recebidos (pasta e planilha "Cadastros de
-   Sócios" do Drive): a Lume atualiza esta lista com a foto (em
-   assets/aniversariantes/), o nome, a cidade e a data de nascimento
-   completa (dd/mm/aaaa) de cada sócio.
-   Só aparecem os aniversariantes do mês atual. O carrossel abre sempre
-   com a capa festiva dos aniversariantes e fecha com o convite para
-   fazer o cadastro de sócio. */
-var ANIVERSARIANTES = [
-  /* {nome:"Nome do Sócio", foto:"assets/aniversariantes/nome.jpg", cidade:"Afrânio-PE", nascimento:"18/06/1986"} */
-];
-var MESES_ANIV = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-var anivCorpo = document.getElementById("anivCorpo");
-var anivAgora = new Date();
-var anivMesAtual = anivAgora.getMonth() + 1;
-document.getElementById("anivMes").textContent = "Aniversários de " + MESES_ANIV[anivAgora.getMonth()];
-var anivLista = [];
-ANIVERSARIANTES.forEach(function(a){
-  var dia = a.dia || 0, mes = a.mes || 0, nascFmt = a.nascimento || "";
-  if (nascFmt){
-    var partes = String(nascFmt).split("/");
-    if (partes.length === 3){
-      dia = parseInt(partes[0], 10) || dia;
-      mes = parseInt(partes[1], 10) || mes;
-    }
-  }
-  if (mes === anivMesAtual)
-    anivLista.push({nome:a.nome, foto:a.foto, cidade:a.cidade || "", nascFmt:nascFmt, dia:dia});
-});
-anivLista.sort(function(x, y){ return (x.dia || 1) - (y.dia || 1); });
-var ANIV_TEMPO = 4500;
-var anivIdx = 0;
-var anivTotal = 0;
-var anivTimer = null;
-var anivReduzMov = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-function anivPintarBarras(){
-  var segs = anivCorpo.querySelectorAll(".aniv-bars i");
-  for (var i = 0; i < segs.length; i++){
-    segs[i].className = i < anivIdx ? "done" : (i === anivIdx ? "now" : "");
-    if (i === anivIdx) segs[i].firstChild.style.animationDuration = ANIV_TEMPO + "ms";
-  }
-  var atual = anivCorpo.querySelector(".aniv-bars i.now b");
-  if (atual){ atual.style.animationName = "none"; void atual.offsetWidth; atual.style.animationName = ""; }
-}
-function anivAgendar(){
-  if (anivTimer){ clearTimeout(anivTimer); anivTimer = null; }
-  if (anivReduzMov || anivTotal < 2) return;
-  anivTimer = setTimeout(function(){
-    if (document.hidden){ anivAgendar(); return; }
-    anivIr(anivIdx + 1);
-  }, ANIV_TEMPO);
-}
-function anivIr(novo){
-  var slides = anivCorpo.querySelectorAll(".aniv-slide");
-  if (!slides.length) return;
-  anivIdx = ((novo % slides.length) + slides.length) % slides.length;
-  slides.forEach(function(sl, i){
-    sl.classList.toggle("on", i === anivIdx);
-    sl.setAttribute("aria-hidden", i === anivIdx ? "false" : "true");
-  });
-  anivPintarBarras();
-  anivAgendar();
-}
-var anivSlides = [{tipo:"capa"}];
-anivLista.forEach(function(a){ anivSlides.push({tipo:"foto", dados:a}); });
-anivSlides.push({tipo:"convite"});
-anivTotal = anivSlides.length;
-var anivStage = document.createElement("div");
-anivStage.className = "aniv-stage";
-anivStage.setAttribute("role", "group");
-anivStage.setAttribute("aria-label", "Carrossel dos sócios aniversariantes do mês");
-var anivBars = document.createElement("div");
-anivBars.className = "aniv-bars";
-anivBars.setAttribute("aria-hidden", "true");
-anivSlides.forEach(function(){
-  var seg = document.createElement("i");
-  seg.appendChild(document.createElement("b"));
-  anivBars.appendChild(seg);
-});
-anivStage.appendChild(anivBars);
-anivSlides.forEach(function(s, i){
-  var sl = document.createElement("div");
-  sl.setAttribute("aria-hidden", i === 0 ? "false" : "true");
-  if (s.tipo === "capa"){
-    sl.className = "aniv-slide capa" + (i === 0 ? " on" : "");
-    var imgCapa = document.createElement("img");
-    imgCapa.src = "assets/img/img-077.jpg";
-    imgCapa.alt = "Capa dos Sócios Aniversariantes do Mês: bolo de aniversário com velas, balões e confetes dourados";
-    sl.appendChild(imgCapa);
-  } else if (s.tipo === "foto"){
-    var a = s.dados;
-    sl.className = "aniv-slide" + (i === 0 ? " on" : "");
-    var img = document.createElement("img");
-    img.src = a.foto;
-    img.alt = "Foto de " + a.nome + ", sócio aniversariante do mês";
-    if (i > 0) img.loading = "lazy";
-    sl.appendChild(img);
-    var leg = document.createElement("div");
-    leg.className = "legenda";
-    var feliz = document.createElement("p");
-    feliz.className = "feliz";
-    feliz.textContent = "Feliz aniversário, " + a.nome + "!";
-    leg.appendChild(feliz);
-    var infoTxt = a.nome;
-    if (a.cidade) infoTxt += " — " + a.cidade;
-    if (a.nascFmt) infoTxt += " · " + a.nascFmt;
-    if (a.cidade || a.nascFmt){
-      var infoEl = document.createElement("p");
-      infoEl.className = "dia";
-      infoEl.textContent = infoTxt;
-      leg.appendChild(infoEl);
-    }
-    sl.appendChild(leg);
-  } else {
-    sl.className = "aniv-slide convite";
-    var txt = document.createElement("p");
-    txt.className = "conv-txt";
-    txt.innerHTML = 'Faça seu cadastro de sócio e <b>apareça aqui no seu aniversário!</b>';
-    var cta = document.createElement("button");
-    cta.className = "cta";
-    cta.type = "button";
-    cta.textContent = "Fazer meu cadastro";
-    cta.addEventListener("click", function(){ cadastroPanel.hidden = false; });
-    sl.appendChild(txt);
-    sl.appendChild(cta);
-  }
-  anivStage.appendChild(sl);
-});
-if (anivTotal > 1){
-  var anivPrev = document.createElement("button");
-  anivPrev.className = "aniv-tap prev";
-  anivPrev.type = "button";
-  anivPrev.setAttribute("aria-label", "Anterior no carrossel de aniversariantes");
-  anivPrev.addEventListener("click", function(){ anivIr(anivIdx - 1); });
-  var anivNext = document.createElement("button");
-  anivNext.className = "aniv-tap next";
-  anivNext.type = "button";
-  anivNext.setAttribute("aria-label", "Próximo no carrossel de aniversariantes");
-  anivNext.addEventListener("click", function(){ anivIr(anivIdx + 1); });
-  anivStage.appendChild(anivPrev);
-  anivStage.appendChild(anivNext);
-}
-anivCorpo.appendChild(anivStage);
-anivPintarBarras();
-anivAgendar();
 </script>
 
 <script>
+var SANTOS = {
+"01-01":["Santa Maria, Mãe de Deus","No primeiro dia do ano, a Igreja celebra Maria como Mãe de Deus e Rainha da Paz. É dia de começar o ano sob a proteção dela."],
+"01-02":["São Basílio e São Gregório","Dois grandes amigos e bispos do século IV que defenderam a fé e ajudaram os pobres. São mestres da Igreja do Oriente."],
+"01-03":["Santíssimo Nome de Jesus","A Igreja honra o nome de Jesus, que significa 'Deus salva'. É um nome que traz consolo e força para quem reza."],
+"01-04":["Santa Ângela de Foligno","Viúva italiana que, depois de uma vida de luxo, se converteu e passou a cuidar dos pobres e doentes com grande amor."],
+"01-05":["São João Nepomuceno Neumann","Bispo missionário nos Estados Unidos que construiu escolas e igrejas para os imigrantes pobres no século XIX."],
+"01-06":["Santos Reis Magos","Belchior, Gaspar e Baltazar seguiram a estrela até Belém para adorar o Menino Jesus e oferecer ouro, incenso e mirra."],
+"01-07":["São Raimundo de Penafort","Padre dominicano espanhol, grande conhecedor das leis da Igreja, que trabalhou pela conversão e pela justiça."],
+"01-08":["São Severino","Monge que evangelizou as terras do rio Danúbio no século V, defendendo os pobres em tempos de guerra e fome."],
+"01-09":["Santo Adriano de Cantuária","Monge africano que levou a fé e os estudos para a Inglaterra no século VII, formando muitos missionários."],
+"01-10":["São Gonçalo do Amarante","Padre português muito querido no Brasil, conhecido por ajudar os pobres e por sua alegria com o povo simples."],
+"01-11":["Santo Higino, papa","Papa dos primeiros séculos que organizou a Igreja de Roma e morreu pela fé em tempo de perseguição."],
+"01-12":["Santa Tatiana","Jovem cristã de Roma que sofreu o martírio no século III por não renunciar a Jesus."],
+"01-13":["Santo Hilário de Poitiers","Bispo francês que defendeu a divindade de Jesus contra as heresias e foi exilado por sua fidelidade."],
+"01-14":["São Félix de Nola","Padre italiano perseguido por ser cristão, que escapou de forma milagrosa e viveu pobre ajudando os outros."],
+"01-15":["Santo Amaro","Discípulo de São Bento, muito venerado no Brasil. Seu nome é lembrado em festas populares de janeiro."],
+"01-16":["São Marcelo I, papa","Papa que cuidou dos cristãos perseguidos em Roma e foi exilado por defender a fé e a disciplina da Igreja."],
+"01-17":["Santo Antão, o Eremita","Pai dos monges: deixou tudo e viveu no deserto do Egito em oração, vencendo tentações com jejum e fé."],
+"01-18":["Santa Margarida da Hungria","Princesa que renunciou à vida de palácio para viver como freira pobre, em oração e penitência."],
+"01-19":["São Mário e família","Família cristã de Roma que acolhia os perseguidos e morreu mártir junta, sem negar a fé."],
+"01-20":["São Sebastião","Soldado romano martirizado por ser cristão, amarrado a um tronco e flechado. É protetor contra pestes e doenças."],
+"01-21":["Santa Inês","Menina romana de 12 anos que preferiu morrer mártir a renunciar a Jesus. É símbolo de pureza."],
+"01-22":["São Vicente, diácono","Diácono espanhol martirizado com grandes torturas no século IV, firme na fé até o fim."],
+"01-23":["Santo Ildefonso","Arcebispo de Toledo, na Espanha, grande devoto de Nossa Senhora, sobre quem escreveu belos livros."],
+"01-24":["São Francisco de Sales","Bispo de coração manso que ensinava que a santidade é para todos, com doçura e paciência."],
+"01-25":["Conversão de São Paulo","Saulo perseguia os cristãos até cair do cavalo no caminho de Damasco e ouvir a voz de Jesus. Virou o grande apóstolo."],
+"01-26":["Santos Timóteo e Tito","Discípulos e companheiros de São Paulo, que se tornaram bispos e ajudaram a espalhar o Evangelho."],
+"01-27":["Santa Ângela Mérici","Fundou as Ursulinas, congregação dedicada à educação das meninas pobres, na Itália do século XVI."],
+"01-28":["São Tomás de Aquino","Um dos maiores teólogos da Igreja, uniu fé e razão em obras que são estudadas até hoje."],
+"01-29":["São Valério","Bispo dos primeiros séculos que evangelizou a região de Trier, na Alemanha, com coragem."],
+"01-30":["Santa Jacinta Marescotti","Freira italiana que, após uma juventude vaidosa, se converteu e viveu em grande penitência e caridade."],
+"01-31":["São João Bosco","Padre italiano que dedicou a vida aos jovens pobres, fundando os Salesianos com alegria e educação."],
+"02-01":["Santa Brígida da Irlanda","Uma das padroeiras da Irlanda, fundou mosteiros e é lembrada por sua caridade com os pobres."],
+"02-02":["Nossa Senhora das Candeias","Maria e José apresentaram o Menino Jesus no templo. No Brasil, também é dia de Nossa Senhora dos Navegantes."],
+"02-03":["São Brás","Bispo e médico, protetor da garganta. Neste dia, a Igreja abençoa a garganta dos fiéis com duas velas."],
+"02-04":["São João de Brito","Missionário português que evangelizou a Índia vestindo-se como o povo de lá e morreu mártir."],
+"02-05":["Santa Ágata","Jovem da Sicília martirizada no século III por guardar sua fé e pureza. É protetora das mulheres."],
+"02-06":["São Paulo Miki e companheiros","Vinte e seis cristãos crucificados no Japão em 1597 por anunciarem Jesus. Morreram cantando louvores."],
+"02-07":["São Ricardo","Rei inglês que deixou o trono para peregrinar a Roma com os filhos, em humildade e oração."],
+"02-08":["Santa Josefina Bakhita","Nascida no Sudão, foi escravizada ainda criança e, já livre na Itália, virou freira de coração cheio de perdão."],
+"02-09":["Santa Apolônia","Idosa de Alexandria martirizada por ser cristã. É a protetora dos dentes e dos dentistas."],
+"02-10":["Santa Escolástica","Irmã gêmea de São Bento, fundou a vida monástica feminina e viveu em profunda oração."],
+"02-11":["Nossa Senhora de Lourdes","Em 1858, Maria apareceu à menina Bernadete na França, pedindo oração e penitência. Lourdes virou lugar de curas e milagres."],
+"02-12":["Santa Eulália","Menina espanhola de 12 anos martirizada por confessar Jesus diante dos perseguidores."],
+"02-13":["Santa Catarina de Ricci","Freira dominicana italiana de grande vida de oração, que recebia muitas graças místicas."],
+"02-14":["São Valentim","Padre de Roma que casava os jovens cristãos escondido, contra a ordem do imperador. É o santo dos namorados."],
+"02-15":["São Cláudio de la Colombière","Padre jesuíta francês, grande divulgador da devoção ao Sagrado Coração de Jesus."],
+"02-16":["Santa Juliana","Jovem mártir dos primeiros séculos, firme na fé mesmo diante de torturas."],
+"02-17":["Santos Sete Fundadores","Sete amigos de Florença que deixaram tudo para viver em oração e fundaram a Ordem dos Servos de Maria."],
+"02-18":["Santa Bernadete Soubirous","Menina pobre que viu Nossa Senhora em Lourdes. Viveu escondida num convento, em humildade e sofrimento."],
+"02-19":["São Conrado de Placência","Cavaleiro italiano que, após um acidente que causou um incêndio, se converteu e virou eremita."],
+"02-20":["Santa Jacinta Marto","Uma das três crianças que viram Nossa Senhora em Fátima, em 1917. Rezava muito pelos pecadores."],
+"02-21":["São Pedro Damião","Monge e cardeal italiano que lutou contra a corrupção na Igreja e amava a vida de oração."],
+"02-22":["Cátedra de São Pedro","A Igreja celebra a missão de Pedro como primeiro papa, fundamento da unidade dos cristãos."],
+"02-23":["São Policarpo","Bispo discípulo do apóstolo João, queimado vivo aos 86 anos por não negar Jesus."],
+"02-24":["São Modesto","Bispo de Tréveris que cuidou do povo em tempos difíceis, com caridade e firmeza."],
+"02-25":["Santa Valburga","Freira inglesa missionária na Alemanha, lembrada por milagres de cura junto ao seu túmulo."],
+"02-26":["Santo Alexandre de Alexandria","Bispo que defendeu a fé em Jesus como verdadeiro Deus e formou o grande Santo Atanásio."],
+"02-27":["São Gabriel da Virgem Dolorosa","Jovem italiano apaixonado por Nossa Senhora das Dores, morreu aos 24 anos com fama de santidade."],
+"02-28":["São Romão","Monge francês que fundou mosteiros nas montanhas e viveu em oração e trabalho."],
+"02-29":["Santo Osvaldo","Bispo inglês que reformou mosteiros e cuidava dos pobres com as próprias mãos."],
+"03-01":["Santo Albino","Bispo francês conhecido por defender os presos e os pobres diante dos poderosos."],
+"03-02":["Santa Inês de Praga","Princesa que recusou casamentos reais para viver pobre como freira franciscana, cuidando dos doentes."],
+"03-03":["Santa Cunegundes","Imperatriz alemã que, junto com o marido Santo Henrique, governou com justiça e fundou igrejas."],
+"03-04":["São Casimiro","Príncipe polonês de vida pura e caridosa, que preferia a oração aos luxos da corte."],
+"03-05":["São João José da Cruz","Frade franciscano italiano de vida austera, grande pregador e amigo dos pobres."],
+"03-06":["Santa Rosa de Viterbo","Menina italiana que pregava nas ruas chamando o povo à conversão, ainda adolescente."],
+"03-07":["Santas Perpétua e Felicidade","Duas jovens mães martirizadas na África no século III, firmes na fé até a morte."],
+"03-08":["São João de Deus","Fundou hospitais para os pobres e doentes na Espanha. É o protetor dos hospitais e enfermeiros."],
+"03-09":["Santa Francisca Romana","Esposa e mãe romana que, viúva, fundou uma comunidade de mulheres dedicadas aos pobres."],
+"03-10":["São Macário de Jerusalém","Bispo que ajudou a encontrar a verdadeira Cruz de Jesus, junto com Santa Helena."],
+"03-11":["Santo Eulógio de Córdoba","Padre espanhol martirizado por defender os cristãos perseguidos pelos muçulmanos."],
+"03-12":["São Luís Orione","Padre italiano que acolhia órfãos, idosos e pessoas com deficiência, vendo Jesus em cada um."],
+"03-13":["Santa Eufrásia","Jovem que deixou a riqueza da família para viver num mosteiro do Egito, em oração e humildade."],
+"03-14":["Santa Matilde","Rainha alemã que usava sua fortuna para construir igrejas e ajudar os necessitados."],
+"03-15":["Santa Luísa de Marillac","Junto com São Vicente de Paulo, fundou as Filhas da Caridade para servir os pobres."],
+"03-16":["São Clemente Hofbauer","Padre redentorista que evangelizou Viena e Varsóvia com pregação simples e caridade."],
+"03-17":["São Patrício","Escravizado na juventude, voltou à Irlanda como missionário e converteu o país inteiro. É seu padroeiro."],
+"03-18":["São Cirilo de Jerusalém","Bispo e grande catequista, cujas aulas sobre a fé são lidas até hoje."],
+"03-19":["São José","Esposo de Maria e pai adotivo de Jesus, carpinteiro justo e silencioso. É o protetor das famílias e dos trabalhadores."],
+"03-20":["Santa Maria Josefina do Coração de Jesus","Freira espanhola que fundou uma congregação para acolher mulheres abandonadas."],
+"03-21":["São Nicolau de Flüe","Pai de família suíço que virou eremita e salvou seu país de uma guerra civil com seus conselhos."],
+"03-22":["Santa Léa","Viúva romana que deixou o luxo para viver em oração e ajudar os pobres, amiga de São Jerônimo."],
+"03-23":["São Turíbio de Mogrovejo","Arcebispo de Lima que defendeu os índios e percorreu a pé enormes distâncias evangelizando."],
+"03-24":["Santa Catarina da Suécia","Filha de Santa Brígida, viveu em Roma e depois como freira, em oração e peregrinações."],
+"03-25":["Anunciação do Senhor","O anjo Gabriel anunciou a Maria que ela seria a mãe de Jesus, e ela disse o seu 'sim' cheio de fé."],
+"03-26":["Santa Margarida Clitherow","Mãe de família inglesa martirizada por esconder padres perseguidos em sua casa."],
+"03-27":["São Ruperto","Bispo missionário que evangelizou a região de Salzburgo, na Áustria."],
+"03-28":["São Gontrão","Rei franco que, após uma juventude violenta, se converteu e governou com justiça e caridade."],
+"03-29":["Santo Eustácio de Nápoles","Bispo dos primeiros séculos, lembrado pela caridade com os pobres da sua cidade."],
+"03-30":["São João Clímaco","Monge do monte Sinai que escreveu 'A Escada do Paraíso', guia de vida espiritual até hoje."],
+"03-31":["São Benjamin","Diácono persa martirizado por anunciar Jesus mesmo depois de preso e torturado."],
+"04-01":["São Hugo de Grenoble","Bispo francês que reformou sua diocese e apoiou a fundação dos monges cartuxos."],
+"04-02":["São Francisco de Paula","Eremita italiano fundador dos Mínimos, conhecido por milagres e vida de grande penitência."],
+"04-03":["São Ricardo de Chichester","Bispo inglês perseguido pelo rei por defender a Igreja, mas sempre manso e caridoso."],
+"04-04":["Santo Isidoro de Sevilha","Bispo espanhol que escreveu uma enciclopédia de todo o saber do seu tempo. É o protetor da internet."],
+"04-05":["São Vicente Ferrer","Frade dominicano espanhol, pregador famoso que percorreu a Europa chamando à conversão."],
+"04-06":["São Celestino I, papa","Papa que defendeu a fé sobre Maria como Mãe de Deus no Concílio de Éfeso."],
+"04-07":["São João Batista de La Salle","Fundou os Irmãos das Escolas Cristãs para educar gratuitamente os filhos dos pobres."],
+"04-08":["Santa Júlia Billiart","Freira francesa que, mesmo doente e sem andar por anos, fundou uma congregação de educadoras."],
+"04-09":["Santa Casilda","Filha de um rei muçulmano da Espanha que se converteu ao cristianismo e viveu em oração."],
+"04-10":["Santa Madalena de Canossa","Nobre italiana que deixou o palácio para educar meninas pobres e cuidar dos doentes."],
+"04-11":["Santo Estanislau","Bispo polonês assassinado pelo rei por defender a justiça. É padroeiro da Polônia."],
+"04-12":["São José Moscati","Médico italiano que tratava os pobres de graça e unia ciência e fé no seu trabalho."],
+"04-13":["São Martinho I, papa","Papa exilado e morto por defender a fé verdadeira sobre Jesus contra o imperador."],
+"04-14":["Santa Lidvina","Holandesa que ficou doente e acamada por 38 anos, oferecendo seu sofrimento a Deus."],
+"04-15":["São Damião de Molokai","Padre belga que viveu e morreu entre os leprosos de uma ilha do Havaí, cuidando deles como pai."],
+"04-16":["Santa Engrácia","Jovem espanhola martirizada com 18 companheiros por confessar a fé em Jesus."],
+"04-17":["Santo Aniceto, papa","Papa dos primeiros séculos que acolheu em Roma o bispo São Policarpo com grande carinho."],
+"04-18":["Santa Maria da Encarnação","Viúva francesa que foi missionária no Canadá e fundou escolas para meninas indígenas."],
+"04-19":["Santo Expedito","Soldado romano martirizado por se converter. É invocado nas causas urgentes, sem deixar para amanhã."],
+"04-20":["Santa Inês de Montepulciano","Freira dominicana italiana, desde criança conhecida por sua oração e milagres."],
+"04-21":["Santo Anselmo","Monge e arcebispo, grande pensador que buscava entender a fé com a razão."],
+"04-22":["São Sotero e São Caio, papas","Dois papas dos primeiros séculos que guiaram a Igreja de Roma em tempos de perseguição."],
+"04-23":["São Jorge","Soldado mártir que, segundo a tradição, venceu o dragão. É símbolo de coragem na luta contra o mal."],
+"04-24":["São Fidélis de Sigmaringa","Advogado que virou frade capuchinho e morreu mártir pregando na Suíça."],
+"04-25":["São Marcos Evangelista","Discípulo de São Pedro e autor do Evangelho mais antigo. É representado pelo leão."],
+"04-26":["Nossa Senhora do Bom Conselho","Título de Maria venerado na Itália, onde sua imagem apareceu milagrosamente numa igreja."],
+"04-27":["Santa Zita","Empregada doméstica italiana que serviu a mesma família por quase 50 anos com alegria e caridade."],
+"04-28":["São Luís Maria Grignion de Montfort","Padre francês, grande devoto de Nossa Senhora, autor do Tratado da Verdadeira Devoção a Maria."],
+"04-29":["Santa Catarina de Sena","Mística italiana que convenceu o papa a voltar para Roma. É doutora da Igreja."],
+"04-30":["São Pio V, papa","Papa que reformou a Igreja depois do Concílio de Trento e promoveu o rosário."],
+"05-01":["São José Operário","A Igreja celebra São José como modelo dos trabalhadores, no Dia do Trabalho."],
+"05-02":["Santo Atanásio","Bispo de Alexandria que defendeu, quase sozinho, que Jesus é verdadeiro Deus."],
+"05-03":["Santos Filipe e Tiago","Dois apóstolos de Jesus. Filipe apresentou Natanael a Jesus; Tiago foi o primeiro bispo de Jerusalém."],
+"05-04":["São Floriano","Soldado romano martirizado por defender cristãos presos. É protetor contra incêndios."],
+"05-05":["Santo Ângelo","Carmelita siciliano martirizado enquanto pregava a conversão e o perdão."],
+"05-06":["São Domingos Sávio","Aluno de Dom Bosco que morreu aos 14 anos dizendo: 'Antes morrer do que pecar'."],
+"05-07":["Santa Flávia Domitila","Nobre romana exilada por ser cristã, nos tempos do Império Romano."],
+"05-08":["São Vítor","Soldado martirizado em Milão por não renunciar a Jesus diante do imperador."],
+"05-09":["São Pacômio","Monge egípcio que organizou a vida dos monges em comunidade, com regra e trabalho comum."],
+"05-10":["São João de Ávila","Padre espanhol, grande pregador e conselheiro de santos como Teresa de Ávila."],
+"05-11":["Santo Inácio de Láconi","Frade capuchinho italiano que pedia esmolas para os pobres e tinha dons de cura."],
+"05-12":["São Pancrácio","Menino romano de 14 anos martirizado por ser cristão. É invocado pelo trabalho e pela saúde."],
+"05-13":["Nossa Senhora de Fátima","Em 1917, Maria apareceu a três pastorinhos em Portugal, pedindo o rosário e a conversão."],
+"05-14":["São Matias Apóstolo","Escolhido para ocupar o lugar de Judas entre os doze apóstolos de Jesus."],
+"05-15":["Santo Isidoro Lavrador","Camponês espanhol que rezava enquanto trabalhava na roça. É o padroeiro dos agricultores."],
+"05-16":["São João Nepomuceno","Padre tcheco afogado no rio por guardar o segredo da confissão da rainha."],
+"05-17":["São Pascoal Bailão","Frade franciscano espanhol, humilde pastor que se tornou grande adorador da Eucaristia."],
+"05-18":["São João I, papa","Papa preso e morto pelo rei dos godos por defender a fé da Igreja."],
+"05-19":["Santo Ivo","Advogado e padre francês que defendia os pobres de graça nos tribunais."],
+"05-20":["São Bernardino de Sena","Frade franciscano italiano, pregador famoso que divulgou o nome de Jesus."],
+"05-21":["São Cristóvão Magalhães","Padre mexicano martirizado durante a perseguição à Igreja no México."],
+"05-22":["Santa Rita de Cássia","Esposa, viúva e freira italiana, conhecida como a santa das causas impossíveis."],
+"05-23":["Santa Joana Antida","Freira francesa que fundou uma congregação para educar e cuidar dos pobres."],
+"05-24":["Nossa Senhora Auxiliadora","Título de Maria muito amado por Dom Bosco: ela é o auxílio dos cristãos em todas as lutas."],
+"05-25":["Santa Maria Madalena de Pazzi","Freira carmelita italiana de profunda vida mística e amor a Jesus."],
+"05-26":["São Filipe Néri","Padre alegre de Roma que atraía os jovens com brincadeiras e oração. É o santo da alegria."],
+"05-27":["Santo Agostinho de Cantuária","Monge enviado pelo papa para evangelizar a Inglaterra, onde fundou a sede de Cantuária."],
+"05-28":["São Germano de Paris","Bispo francês lembrado por sua caridade com os presos e os pobres."],
+"05-29":["São Paulo VI, papa","Papa que concluiu o Concílio Vaticano II e viajou pelo mundo anunciando a paz."],
+"05-30":["Santa Joana d'Arc","Menina camponesa francesa que, guiada por vozes do céu, libertou seu país e morreu queimada aos 19 anos."],
+"05-31":["Visitação de Nossa Senhora","Maria, grávida de Jesus, visitou sua prima Isabel, que a chamou de bendita entre as mulheres."],
+"06-01":["São Justino","Filósofo que se converteu ao cristianismo e defendeu a fé com seus escritos, até o martírio."],
+"06-02":["Santos Marcelino e Pedro","Padre e exorcista romanos martirizados por anunciarem Jesus nas prisões."],
+"06-03":["São Carlos Lwanga","Jovem africano queimado vivo em Uganda por proteger os meninos da corte e guardar a fé."],
+"06-04":["Santa Clotilde","Rainha dos francos que converteu o marido, o rei Clóvis, ao cristianismo."],
+"06-05":["São Bonifácio","Missionário inglês que evangelizou a Alemanha e morreu mártir entre os frísios."],
+"06-06":["São Norberto","Fundou a Ordem Premonstratense e foi bispo zeloso, reformando o clero."],
+"06-07":["Santo Antônio Maria Gianelli","Bispo italiano que fundou uma congregação para educar meninas pobres."],
+"06-08":["São Medardo","Bispo francês muito caridoso, lembrado pela bondade com os pobres do campo."],
+"06-09":["São José de Anchieta","Missionário jesuíta que evangelizou o Brasil, aprendeu a língua tupi e fundou São Paulo."],
+"06-10":["Santa Olívia","Jovem siciliana escravizada que converteu muitos com sua fé e morreu mártir."],
+"06-11":["São Barnabé","Companheiro de São Paulo nas viagens missionárias, conhecido como 'filho da consolação'."],
+"06-12":["Santa Paula Frassinetti","Freira italiana que fundou uma congregação dedicada à educação das jovens."],
+"06-13":["Santo Antônio de Pádua","Frade franciscano português, grande pregador e doutor da Igreja. É o santo casamenteiro e das coisas perdidas."],
+"06-14":["Santo Eliseu","Profeta do Antigo Testamento, discípulo de Elias, que fez muitos milagres em nome de Deus."],
+"06-15":["Santa Germana","Pastorinha francesa pobre e doente, conhecida por sua paciência e caridade."],
+"06-16":["São João Francisco Régis","Padre jesuíta francês que evangelizou os camponeses pobres das montanhas."],
+"06-17":["São Gregório Barbarigo","Cardeal italiano que reformou seminários e cuidou dos pobres de Pádua."],
+"06-18":["Santa Marina","Jovem que viveu disfarçada num mosteiro masculino, suportando injustiças em silêncio."],
+"06-19":["São Romualdo","Monge italiano fundador dos Camaldulenses, amante do silêncio e da oração."],
+"06-20":["Santa Florentina","Freira espanhola, irmã de Santo Isidoro, que guiou muitas religiosas."],
+"06-21":["São Luís Gonzaga","Jovem nobre italiano que renunciou à herança para ser jesuíta e morreu cuidando de doentes."],
+"06-22":["Santos João Fisher e Tomás More","Bispo e chanceler ingleses executados por não aceitarem o rei como chefe da Igreja."],
+"06-23":["São José Cafasso","Padre italiano que acompanhava os condenados à morte, levando-lhes consolo e fé."],
+"06-24":["Nascimento de São João Batista","Primo de Jesus que preparou os caminhos do Senhor e o batizou no rio Jordão."],
+"06-25":["São Guilherme de Vercelli","Eremita italiano fundador de mosteiros, conhecido por sua vida de penitência."],
+"06-26":["São Josemaria Escrivá","Padre espanhol fundador do Opus Dei, que pregava a santidade no trabalho de cada dia."],
+"06-27":["Nossa Senhora do Perpétuo Socorro","Ícone de Maria muito venerado no mundo inteiro, sinal do seu socorro constante aos filhos."],
+"06-28":["Santo Irineu","Bispo de Lião que defendeu a fé verdadeira contra as heresias dos primeiros séculos."],
+"06-29":["Santos Pedro e Paulo","Os dois grandes apóstolos e colunas da Igreja, martirizados em Roma. Pedro foi o primeiro papa."],
+"06-30":["Primeiros Mártires de Roma","Cristãos mortos por Nero após o incêndio de Roma, acusados injustamente por sua fé."],
+"07-01":["São Junípero Serra","Missionário franciscano espanhol que fundou missões na Califórnia, evangelizando os índios."],
+"07-02":["São Bernardino Realino","Padre jesuíta italiano, grande confessor e amigo dos pobres e presos."],
+"07-03":["São Tomé Apóstolo","Apóstolo que duvidou da Ressurreição até tocar nas chagas de Jesus. Evangelizou até a Índia."],
+"07-04":["Santa Isabel de Portugal","Rainha portuguesa que fez a paz entre reis e cuidava pessoalmente dos pobres."],
+"07-05":["Santo Antônio Maria Zaccaria","Padre italiano fundador dos Barnabitas, pregador da renovação da Igreja."],
+"07-06":["Santa Maria Goretti","Menina italiana de 11 anos que morreu perdoando quem a atacou, defendendo sua pureza."],
+"07-07":["São Vilibaldo","Missionário inglês que evangelizou a Alemanha e foi o primeiro bispo de Eichstätt."],
+"07-08":["Santo Eugênio III, papa","Papa monge, discípulo de São Bernardo, que guiou a Igreja em tempos difíceis."],
+"07-09":["Santa Paulina","Primeira santa nascida no Brasil, fundou uma congregação para cuidar de doentes e órfãos."],
+"07-10":["Santa Felicidade e seus filhos","Mãe romana martirizada com seus sete filhos por confessarem Jesus."],
+"07-11":["São Bento","Pai dos monges do Ocidente, escreveu a Regra que une oração e trabalho. É protetor contra o mal."],
+"07-12":["São João Gualberto","Monge italiano que perdoou o assassino do irmão e fundou a Ordem de Vallombrosa."],
+"07-13":["Santo Henrique","Imperador alemão que governou com justiça e ajudou a Igreja, junto com sua esposa Cunegundes."],
+"07-14":["São Camilo de Lellis","Fundou uma ordem para cuidar dos doentes nos hospitais, com coração de mãe."],
+"07-15":["São Boaventura","Frade franciscano e grande teólogo, chamado de doutor seráfico pelo seu amor a Deus."],
+"07-16":["Nossa Senhora do Carmo","Maria entregou o escapulário a São Simão Stock, prometendo proteção a quem o usa com fé."],
+"07-17":["Beato Inácio de Azevedo","Missionário jesuíta martirizado com 39 companheiros a caminho do Brasil, em 1570."],
+"07-18":["São Frederico de Utrecht","Bispo holandês assassinado por defender a fé e a moral cristã."],
+"07-19":["Santa Áurea de Córdoba","Freira espanhola martirizada durante a perseguição aos cristãos pelos muçulmanos."],
+"07-20":["Santo Elias, profeta","Grande profeta do Antigo Testamento que defendeu a fé no Deus verdadeiro no monte Carmelo."],
+"07-21":["São Lourenço de Brindisi","Frade capuchinho italiano, pregador e diplomata, doutor da Igreja."],
+"07-22":["Santa Maria Madalena","Discípula de Jesus, foi a primeira a ver o túmulo vazio e anunciar a Ressurreição."],
+"07-23":["Santa Brígida da Suécia","Viúva e mãe de oito filhos, fundou uma ordem religiosa e teve grandes revelações."],
+"07-24":["Santa Cristina","Menina italiana martirizada pelo próprio pai por ser cristã."],
+"07-25":["São Tiago Apóstolo","Irmão de São João, foi o primeiro apóstolo martirizado. É o padroeiro da Espanha."],
+"07-26":["Santos Joaquim e Ana","Pais de Nossa Senhora e avós de Jesus. São os protetores dos avós e das famílias."],
+"07-27":["São Pantaleão","Médico cristão martirizado na Nicomédia, que curava os pobres de graça."],
+"07-28":["Santos Nazário e Celso","Mártires de Milão dos primeiros séculos, firmes na fé até a morte."],
+"07-29":["Santa Marta","Irmã de Maria e Lázaro, acolheu Jesus em sua casa e confessou: 'Tu és o Cristo'."],
+"07-30":["São Pedro Crisólogo","Bispo italiano de sermões curtos e belos, chamado 'palavra de ouro'."],
+"07-31":["Santo Inácio de Loyola","Soldado espanhol que se converteu e fundou a Companhia de Jesus, os jesuítas."],
+"08-01":["Santo Afonso Maria de Ligório","Fundou os Redentoristas para evangelizar os pobres do campo. É doutor da Igreja."],
+"08-02":["Nossa Senhora dos Anjos","Maria é rainha dos anjos. Neste dia lembra-se também o perdão de Assis, de São Francisco."],
+"08-03":["Santa Lídia","Primeira cristã da Europa, comerciante que acolheu São Paulo em sua casa."],
+"08-04":["São João Maria Vianney","O Cura d'Ars, padre simples da França que passava horas confessando. É o padroeiro dos padres."],
+"08-05":["Nossa Senhora das Neves","Lembra a dedicação da Basílica de Santa Maria Maior, em Roma, marcada por uma neve milagrosa."],
+"08-06":["Transfiguração do Senhor","Jesus mostrou sua glória a Pedro, Tiago e João no alto do monte, com Moisés e Elias."],
+"08-07":["São Caetano","Padre italiano fundador dos Teatinos, conhecido como o santo da Providência."],
+"08-08":["São Domingos de Gusmão","Fundou a Ordem dos Pregadores, os dominicanos, e divulgou o rosário."],
+"08-09":["Santa Teresa Benedita da Cruz","Filósofa judia convertida, freira carmelita morta num campo de concentração nazista."],
+"08-10":["São Lourenço","Diácono romano queimado numa grelha por apresentar os pobres como tesouro da Igreja."],
+"08-11":["Santa Clara de Assis","Discípula de São Francisco, fundou as Clarissas e viveu em pobreza e oração."],
+"08-12":["Santa Joana Francisca de Chantal","Viúva francesa que, com São Francisco de Sales, fundou a Ordem da Visitação."],
+"08-13":["Santa Dulce dos Pobres","Freira baiana que dedicou a vida aos pobres e doentes de Salvador. É a primeira santa brasileira."],
+"08-14":["São Maximiliano Kolbe","Frade polonês que se ofereceu para morrer no lugar de um pai de família em Auschwitz."],
+"08-15":["Assunção de Nossa Senhora","Maria foi levada ao céu de corpo e alma. No Brasil, é também o dia de Nossa Senhora da Glória."],
+"08-16":["Santo Estêvão da Hungria","Primeiro rei cristão da Hungria, que evangelizou seu povo e governou com justiça."],
+"08-17":["Santa Beatriz da Silva","Nobre portuguesa que fundou as Concepcionistas em honra da Imaculada Conceição."],
+"08-18":["Santa Helena","Mãe do imperador Constantino, encontrou a verdadeira Cruz de Jesus em Jerusalém."],
+"08-19":["São João Eudes","Padre francês, grande divulgador da devoção aos Corações de Jesus e Maria."],
+"08-20":["São Bernardo de Claraval","Monge cisterciense de grande amor a Nossa Senhora, pregador e conselheiro de papas."],
+"08-21":["São Pio X, papa","Papa que promoveu a comunhão frequente e a catequese das crianças."],
+"08-22":["Nossa Senhora Rainha","Maria é coroada Rainha do céu e da terra, mãe e intercessora de todos."],
+"08-23":["Santa Rosa de Lima","Primeira santa das Américas, viveu em oração e penitência no Peru, cuidando dos pobres."],
+"08-24":["São Bartolomeu Apóstolo","Apóstolo de Jesus, também chamado Natanael, martirizado anunciando o Evangelho."],
+"08-25":["São Luís, rei de França","Rei justo e caridoso que cuidava dos pobres e participou das Cruzadas."],
+"08-26":["Santa Teresa de Jesus Jornet","Freira espanhola que fundou uma congregação para acolher idosos abandonados."],
+"08-27":["Santa Mônica","Mãe de Santo Agostinho, rezou por anos pela conversão do filho até vê-lo santo."],
+"08-28":["Santo Agostinho","Bispo e grande doutor da Igreja, autor das Confissões. Dizia: 'Nosso coração está inquieto até repousar em Deus'."],
+"08-29":["Martírio de São João Batista","João foi decapitado por denunciar o pecado do rei Herodes, fiel até a morte."],
+"08-30":["Santos Félix e Adauto","Irmãos romanos martirizados juntos por confessarem a fé em Jesus."],
+"08-31":["São Raimundo Nonato","Mercedário espanhol que se entregou como refém para libertar cristãos escravizados."],
+"09-01":["Santo Egídio","Eremita francês que viveu na floresta e fundou um mosteiro, amigo dos pobres."],
+"09-02":["São Zenão de Nicomédia","Mártir dos primeiros séculos, firme na fé diante dos perseguidores."],
+"09-03":["São Gregório Magno","Papa que organizou a Igreja, enviou missionários à Inglaterra e promoveu o canto gregoriano."],
+"09-04":["Santa Rosália","Eremita de Palermo, na Itália, invocada contra as pestes."],
+"09-05":["Santa Teresa de Calcutá","Madre Teresa cuidou dos mais pobres entre os pobres na Índia, vendo Jesus em cada um."],
+"09-06":["São Zacarias","Pai de São João Batista e esposo de Santa Isabel, sacerdote do templo."],
+"09-07":["Santa Regina","Jovem francesa martirizada por recusar casamento para guardar sua fé."],
+"09-08":["Natividade de Nossa Senhora","A Igreja celebra o nascimento de Maria, a mãe de Jesus, alegria para o mundo inteiro."],
+"09-09":["São Pedro Claver","Padre jesuíta que dedicou a vida aos escravos africanos na Colômbia, chamando-se escravo deles."],
+"09-10":["São Nicolau de Tolentino","Frade agostiniano italiano, grande pregador e amigo das almas do purgatório."],
+"09-11":["Santos Proto e Jacinto","Irmãos martirizados em Roma por sua fé nos primeiros séculos."],
+"09-12":["Santíssimo Nome de Maria","A Igreja honra o nome de Maria, doce e poderoso para quem o invoca com confiança."],
+"09-13":["São João Crisóstomo","Arcebispo de Constantinopla, grande pregador chamado 'boca de ouro', exilado por defender os pobres."],
+"09-14":["Exaltação da Santa Cruz","A Igreja celebra a Cruz de Jesus como sinal de vitória e de amor que salva."],
+"09-15":["Nossa Senhora das Dores","Maria sofreu junto à cruz do Filho. É a mãe que consola todos os que sofrem."],
+"09-16":["Santos Cornélio e Cipriano","Papa e bispo martirizados no século III, unidos na defesa da Igreja."],
+"09-17":["São Roberto Belarmino","Cardeal jesuíta italiano, grande teólogo e catequista."],
+"09-18":["São José de Cupertino","Frade franciscano simples, conhecido por levitar durante a oração. É protetor dos estudantes."],
+"09-19":["Nossa Senhora da Salette","Maria apareceu chorando a duas crianças na França, pedindo conversão e oração."],
+"09-20":["Santos André Kim e companheiros","Mártires da Coreia que deram a vida pela fé, entre eles o primeiro padre coreano."],
+"09-21":["São Mateus Evangelista","Cobrador de impostos chamado por Jesus para ser apóstolo e escrever o Evangelho."],
+"09-22":["São Maurício","Comandante de uma legião de soldados cristãos martirizados na Suíça."],
+"09-23":["São Pio de Pietrelcina","O Padre Pio, capuchinho italiano com as chagas de Cristo, passava o dia confessando e curando almas."],
+"09-24":["Nossa Senhora das Mercês","Maria libertadora dos cativos, título ligado à Ordem Mercedária que resgatava escravos."],
+"09-25":["São Firmino","Bispo missionário martirizado na França, padroeiro de Pamplona, na Espanha."],
+"09-26":["Santos Cosme e Damião","Irmãos médicos que curavam de graça e morreram mártires. São protetores das crianças."],
+"09-27":["São Vicente de Paulo","Padre francês que organizou a caridade com os pobres e fundou grandes obras de misericórdia."],
+"09-28":["São Venceslau","Duque tcheco assassinado pelo irmão por sua fé e justiça. É padroeiro da Boêmia."],
+"09-29":["Santos Miguel, Gabriel e Rafael","Os três arcanjos: Miguel defende, Gabriel anuncia e Rafael cura e acompanha."],
+"09-30":["São Jerônimo","Traduziu a Bíblia para o latim, a Vulgata, vivendo como eremita em Belém."],
+"10-01":["Santa Teresinha do Menino Jesus","Freira carmelita francesa que ensinou o caminho da infância espiritual: confiar como criança em Deus."],
+"10-02":["Santos Anjos da Guarda","Cada pessoa tem um anjo que a guarda e acompanha. É dia de agradecer essa proteção."],
+"10-03":["Santos André de Soveral e companheiros","Mártires do Brasil, mortos em Cunhaú e Uruaçu, no Rio Grande do Norte, em 1645."],
+"10-04":["São Francisco de Assis","Deixou a riqueza para viver pobre como Jesus, amando a natureza e os leprosos. É o santo da paz."],
+"10-05":["Santa Faustina Kowalska","Freira polonesa que recebeu de Jesus a devoção à Divina Misericórdia."],
+"10-06":["São Bruno","Fundou a Ordem dos Cartuxos, de vida silenciosa e contemplativa nas montanhas."],
+"10-07":["Nossa Senhora do Rosário","Maria pediu o rosário em Fátima e em Lourdes. É a oração que vence as batalhas da fé."],
+"10-08":["Santa Pelágia","Atriz de Antioquia que se converteu ouvindo um sermão e viveu como eremita."],
+"10-09":["São Dionísio","Primeiro bispo de Paris, martirizado com dois companheiros por anunciar Jesus."],
+"10-10":["São Daniel Comboni","Missionário italiano que dedicou a vida à África, fundando congregações missionárias."],
+"10-11":["São João XXIII, papa","O papa bom que convocou o Concílio Vaticano II e abriu a Igreja ao mundo."],
+"10-12":["Nossa Senhora Aparecida","Padroeira do Brasil. Sua imagem foi encontrada por pescadores no rio Paraíba, em 1717, e trouxe bênçãos e milagres ao povo brasileiro."],
+"10-13":["Santo Eduardo","Rei inglês justo e piedoso, fundador da Abadia de Westminster."],
+"10-14":["São Calisto I, papa","Papa que foi escravo e depois guiou a Igreja de Roma com misericórdia pelos pecadores."],
+"10-15":["Santa Teresa de Jesus","Freira carmelita espanhola que reformou sua ordem e escreveu grandes obras de oração. É doutora da Igreja."],
+"10-16":["Santa Margarida Maria Alacoque","Freira francesa que recebeu as revelações do Sagrado Coração de Jesus."],
+"10-17":["Santo Inácio de Antioquia","Bispo levado a Roma para ser morto pelas feras, escrevendo cartas de fé pelo caminho."],
+"10-18":["São Lucas Evangelista","Médico e companheiro de São Paulo, escreveu o Evangelho e os Atos dos Apóstolos."],
+"10-19":["São Paulo da Cruz","Fundou os Passionistas para meditar a Paixão de Jesus e pregá-la ao povo."],
+"10-20":["Santa Maria Bertilla","Freira enfermeira italiana que cuidava de crianças doentes com grande ternura."],
+"10-21":["Santa Úrsula","Jovem mártir com suas companheiras, símbolo de coragem e pureza."],
+"10-22":["São João Paulo II, papa","Papa polonês que viajou o mundo inteiro, amava os jovens e sobreviveu a um atentado perdoando o agressor."],
+"10-23":["São João de Capistrano","Frade franciscano italiano, pregador que defendeu a Europa dos turcos."],
+"10-24":["Santo Antônio Maria Claret","Arcebispo espanhol, grande missionário e fundador dos Claretianos."],
+"10-25":["Santo Antônio de Sant'Anna Galvão","Frei Galvão, primeiro santo nascido no Brasil, conhecido pelas pílulas de papel com oração."],
+"10-26":["Santo Evaristo, papa","Papa dos primeiros séculos que organizou as paróquias de Roma."],
+"10-27":["Santa Sabina","Viúva romana martirizada por acolher cristãos perseguidos."],
+"10-28":["Santos Simão e Judas Tadeu","Dois apóstolos de Jesus. Judas Tadeu é invocado nas causas difíceis e desesperadas."],
+"10-29":["São Narciso de Jerusalém","Bispo que viveu mais de cem anos, conhecido por milagres e vida de oração."],
+"10-30":["São Marcelo, o Centurião","Soldado romano martirizado por recusar adorar os ídolos do imperador."],
+"10-31":["Santo Afonso Rodrigues","Irmão jesuíta espanhol, porteiro de colégio por 40 anos, mestre de oração."],
+"11-01":["Todos os Santos","A Igreja celebra todos os santos do céu, conhecidos e desconhecidos, nossa família na fé."],
+"11-02":["Fiéis Defuntos","Dia de Finados: rezamos pelas almas dos que já partiram, com esperança na vida eterna."],
+"11-03":["São Martinho de Lima","Irmão dominicano peruano, filho de escrava, que cuidava de doentes e até dos animais."],
+"11-04":["São Carlos Borromeu","Arcebispo de Milão que reformou a Igreja e cuidou do povo durante a peste."],
+"11-05":["Santa Isabel e São Zacarias","Pais de São João Batista, casal justo que recebeu de Deus um filho na velhice."],
+"11-06":["São Leonardo","Eremita francês que libertava presos e acolhia quem buscava conversão."],
+"11-07":["Santo Ernesto","Abade beneditino martirizado pregando o Evangelho na Pérsia."],
+"11-08":["Santa Isabel da Trindade","Freira carmelita francesa de profunda vida interior, apaixonada pela Trindade."],
+"11-09":["Dedicação da Basílica de Latrão","Celebra a catedral do papa em Roma, mãe de todas as igrejas do mundo."],
+"11-10":["São Leão Magno, papa","Papa que convenceu Átila, o Huno, a não destruir Roma, e defendeu a fé sobre Jesus."],
+"11-11":["São Martinho de Tours","Soldado que cortou o manto para vestir um pobre e depois virou bispo missionário da França."],
+"11-12":["São Josafá","Bispo ucraniano martirizado por trabalhar pela unidade dos cristãos."],
+"11-13":["Santo Estanislau Kostka","Jovem polonês que fugiu de casa para ser jesuíta e morreu aos 17 anos."],
+"11-14":["São Nicolau Tavelic","Frade franciscano martirizado em Jerusalém por anunciar Jesus."],
+"11-15":["Santo Alberto Magno","Bispo e cientista alemão, mestre de São Tomás de Aquino."],
+"11-16":["Santa Gertrudes","Freira alemã de grandes revelações sobre o Coração de Jesus."],
+"11-17":["Santa Isabel da Hungria","Princesa que, viúva, gastou tudo com os pobres e servia os doentes com as próprias mãos."],
+"11-18":["Dedicação das Basílicas de Pedro e Paulo","Celebra as duas grandes igrejas de Roma sobre os túmulos dos apóstolos."],
+"11-19":["Santa Inês de Assis","Irmã de Santa Clara, seguiu o mesmo caminho de pobreza e oração."],
+"11-20":["São Félix de Valois","Fundou, com São João da Mata, a ordem que libertava cristãos escravizados."],
+"11-21":["Apresentação de Nossa Senhora","Maria menina foi apresentada no templo e consagrada a Deus desde criança."],
+"11-22":["Santa Cecília","Jovem romana martirizada que cantava a Deus no coração. É a padroeira dos músicos."],
+"11-23":["São Clemente I, papa","Terceiro sucessor de São Pedro, exilado e morto por sua fé."],
+"11-24":["Santo André Dung-Lac e companheiros","Mártires do Vietnã que deram a vida por Jesus em meio a perseguições."],
+"11-25":["Santa Catarina de Alexandria","Jovem sábia martirizada por defender a fé diante dos filósofos do imperador."],
+"11-26":["São Leonardo de Porto Maurício","Frade franciscano italiano, pregador da Via-Sacra por toda a Itália."],
+"11-27":["Nossa Senhora das Graças","Maria apareceu a Santa Catarina Labouré em Paris e pediu a Medalha Milagrosa."],
+"11-28":["Santa Catarina Labouré","Freira francesa que viu Nossa Senhora das Graças e divulgou sua medalha."],
+"11-29":["São Saturnino","Primeiro bispo de Toulouse, na França, martirizado por não adorar ídolos."],
+"11-30":["Santo André Apóstolo","Irmão de São Pedro e primeiro chamado por Jesus. Morreu crucificado numa cruz em forma de X."],
+"12-01":["Santo Elígio","Ourives e bispo francês que usava sua arte e riqueza para ajudar os pobres."],
+"12-02":["Santa Bibiana","Jovem romana martirizada por guardar a fé e a pureza."],
+"12-03":["São Francisco Xavier","Missionário jesuíta que evangelizou a Índia e o Japão, batizando multidões."],
+"12-04":["Santa Bárbara","Jovem martirizada pelo próprio pai por ser cristã. É protetora contra raios e tempestades."],
+"12-05":["São Sabas","Monge da Palestina que fundou mosteiros no deserto e defendeu a fé verdadeira."],
+"12-06":["São Nicolau","Bispo de Mira que ajudava os pobres escondido, deixando presentes. Inspirou a figura do Papai Noel."],
+"12-07":["Santo Ambrósio","Arcebispo de Milão que converteu Santo Agostinho e defendeu a Igreja diante dos imperadores."],
+"12-08":["Imaculada Conceição","Maria foi concebida sem pecado original, preparada por Deus para ser mãe de Jesus."],
+"12-09":["São João Diego","Índio mexicano a quem Nossa Senhora de Guadalupe apareceu em 1531."],
+"12-10":["Nossa Senhora de Loreto","Lembra a casa de Maria em Nazaré, guardada na Itália. É protetora dos aviadores."],
+"12-11":["São Dâmaso I, papa","Papa que encarregou São Jerônimo de traduzir a Bíblia e cuidou dos túmulos dos mártires."],
+"12-12":["Nossa Senhora de Guadalupe","Maria apareceu no México com rosto mestiço, convertendo milhões de índios. É a padroeira das Américas."],
+"12-13":["Santa Luzia","Jovem siciliana martirizada por sua fé. É a protetora dos olhos e da visão."],
+"12-14":["São João da Cruz","Frade carmelita espanhol, poeta e místico, parceiro de Santa Teresa na reforma do Carmelo."],
+"12-15":["Santa Maria Di Rosa","Freira italiana que fundou uma congregação para cuidar dos doentes nos hospitais."],
+"12-16":["Santa Adelaide","Imperatriz alemã que, mesmo viúva e perseguida, governou com justiça e ajudou os pobres e a Igreja."],
+"12-17":["São Lázaro","Amigo de Jesus, ressuscitado por Ele após quatro dias no túmulo, em Betânia."],
+"12-18":["Nossa Senhora do Ó","Maria grávida, esperando o nascimento de Jesus, título muito querido no Nordeste do Brasil."],
+"12-19":["Santo Urbano V, papa","Papa beneditino que tentou trazer a sede da Igreja de volta a Roma."],
+"12-20":["São Domingos de Silos","Abade espanhol que libertava cristãos presos pelos muçulmanos."],
+"12-21":["São Pedro Canísio","Padre jesuíta alemão, grande catequista que defendeu a fé católica."],
+"12-22":["Santa Francisca Cabrini","Freira italiana missionária nos Estados Unidos, cuidando dos imigrantes pobres."],
+"12-23":["São João Câncio","Padre e professor polonês, conhecido por sua caridade com os estudantes pobres."],
+"12-24":["Santa Irmina","Filha de rei que fundou mosteiros e ajudou São Vilibrordo a evangelizar."],
+"12-25":["Natal do Senhor","Jesus nasceu em Belém, numa manjedoura, para salvar o mundo. É a festa da luz e da paz."],
+"12-26":["Santo Estêvão","Primeiro mártir cristão, apedrejado perdoando seus algozes, como Jesus."],
+"12-27":["São João Evangelista","Apóstolo amado de Jesus, autor do quarto Evangelho e do Apocalipse."],
+"12-28":["Santos Inocentes","Crianças de Belém mortas por ordem de Herodes, que queria matar o Menino Jesus."],
+"12-29":["São Tomás Becket","Arcebispo de Cantuária assassinado na catedral por defender a liberdade da Igreja."],
+"12-30":["Sagrada Família","Jesus, Maria e José: modelo de família unida no amor, na fé e no trabalho."],
+"12-31":["São Silvestre I, papa","Papa no tempo em que o cristianismo foi liberado no Império Romano, amigo do imperador Constantino."]
+};
+var ANIVERSARIANTES = [
+  /* {nome:"Nome do Sócio", foto:"assets/aniversariantes/nome.jpg", cidade:"Afrânio-PE", nascimento:"18/06/1986"} */
+];
+/* Tarja de destaques da tela inicial: passa sozinha a cada 6 segundos,
+   intercalando coisas da rádio com notícias com foto. O toque abre o
+   destino de cada item (cadastro, notícias ou link). */
+(function(){
+  var link = document.getElementById("tarjaLink");
+  if (!link) return;
+  var foto = document.getElementById("tarjaFoto"), kick = document.getElementById("tarjaKicker"),
+      tit = document.getElementById("tarjaTitulo"), sub = document.getElementById("tarjaSub"),
+      dots = document.getElementById("tarjaDots");
+  var MESES_T = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var hoje = new Date();
+  var chave = String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  var santo = (typeof SANTOS !== "undefined" && SANTOS[chave]) || ["Santos do dia", ""];
+  var radio = [];
+  radio.push({k:"SANTO DO DIA • " + hoje.getDate() + " DE " + MESES_T[hoje.getMonth()].toUpperCase(),
+    t:santo[0], s:"Rogai por nós!", f:"assets/img/img-016.jpg"});
+  radio.push({k:"GRUPO DE ORAÇÃO", t:"Anjos da Misericórdia",
+    s:"Terça, 19h30 na igreja • 20h ao vivo na rádio", f:"assets/img/img-017.jpg",
+    href:"https://www.instagram.com/anjosdamisericordiaafra_/"});
+  var anivLista = [];
+  (typeof ANIVERSARIANTES !== "undefined" ? ANIVERSARIANTES : []).forEach(function(a){
+    var dia = a.dia || 0, mes = a.mes || 0;
+    if (a.nascimento){
+      var p = String(a.nascimento).split("/");
+      if (p.length === 3){ dia = parseInt(p[0],10) || dia; mes = parseInt(p[1],10) || mes; }
+    }
+    if (mes === hoje.getMonth()+1) anivLista.push({nome:a.nome, foto:a.foto, cidade:a.cidade || "", dia:dia});
+  });
+  anivLista.sort(function(x,y){ return (x.dia||1) - (y.dia||1); });
+  if (anivLista.length){
+    anivLista.forEach(function(a){
+      radio.push({k:"ANIVERSARIANTE DO MÊS", t:a.nome, s:"Dia " + a.dia + (a.cidade ? " • " + a.cidade : ""),
+        f:a.foto, acao:"cadastro"});
+    });
+  } else {
+    radio.push({k:"ANIVERSARIANTES DO MÊS", t:"Aniversários de " + MESES_T[hoje.getMonth()],
+      s:"Faça seu cadastro e apareça aqui!", f:"assets/img/img-077.jpg", acao:"cadastro"});
+  }
+  radio.push({k:"COMPARTILHE", t:"Indique o aplicativo da Juac",
+    s:"Toque e envie aos amigos no WhatsApp", f:"assets/img/img-003.jpg",
+    href:"https://wa.me/?text=" + encodeURIComponent("Ouça a Web Rádio Juac, a rádio do coração de Jesus, pelo aplicativo: https://app.webradiojuac.com.br/")});
+  radio.push({k:"SEJA SÓCIO", t:"Ajude a Juac a evangelizar",
+    s:"Toque e faça seu cadastro de sócio", f:"assets/img/img-077.jpg", acao:"cadastro"});
+  var noticias = [];
+  if (typeof NOTICIAS_DATA !== "undefined"){
+    for (var n = 0; n < NOTICIAS_DATA.length && noticias.length < 5; n++){
+      if (NOTICIAS_DATA[n].foto)
+        noticias.push({k:"NOTÍCIA • " + (NOTICIAS_DATA[n].fonte || ""), t:NOTICIAS_DATA[n].titulo,
+          s:"Toque para ler as notícias", f:NOTICIAS_DATA[n].foto, acao:"noticias"});
+    }
+  }
+  var itens = [], max = Math.max(radio.length, noticias.length);
+  for (var i = 0; i < max; i++){ if (radio[i]) itens.push(radio[i]); if (noticias[i]) itens.push(noticias[i]); }
+  if (!itens.length) return;
+  dots.innerHTML = itens.map(function(){ return "<i></i>"; }).join("");
+  var idx = 0, pausaAte = 0, atual = null;
+  function pintar(){
+    foto.src = atual.f; kick.textContent = atual.k; tit.textContent = atual.t; sub.textContent = atual.s || "";
+    if (atual.href){ link.href = atual.href; link.target = "_blank"; }
+    else { link.href = "#"; link.removeAttribute("target"); }
+    var ds = dots.querySelectorAll("i");
+    for (var d = 0; d < ds.length; d++) ds[d].className = d === idx ? "on" : "";
+  }
+  function mostrar(n){
+    idx = (n + itens.length) % itens.length; atual = itens[idx];
+    if (idx === 0 && !mostrar.ja){ mostrar.ja = 1; pintar(); return; }
+    link.classList.add("trocando");
+    setTimeout(function(){ pintar(); link.classList.remove("trocando"); }, 230);
+  }
+  link.addEventListener("click", function(e){
+    pausaAte = Date.now() + 12000;
+    if (!atual) return;
+    if (atual.acao === "cadastro"){ e.preventDefault(); var b = document.getElementById("cadastroOpen"); if (b) b.click(); }
+    else if (atual.acao === "noticias"){ e.preventDefault(); var nb = document.getElementById("noticiasOpen"); if (nb) nb.click(); }
+    else if (!atual.href){ e.preventDefault(); }
+  });
+  link.addEventListener("pointerdown", function(){ pausaAte = Date.now() + 12000; }, {passive:true});
+  var cta = document.getElementById("cadastroCta");
+  if (cta) cta.addEventListener("click", function(){ var b = document.getElementById("cadastroOpen"); if (b) b.click(); });
+  mostrar(0);
+  setInterval(function(){ if (Date.now() < pausaAte || document.hidden) return; mostrar(idx + 1); }, 6000);
+})();
+
 
 /* Fileira de ícones girando sozinha, como no site: avança um ícone a cada
    2,6s e volta ao início no fim; pausa quando a pessoa toca ou arrasta. */
