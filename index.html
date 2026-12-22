@@ -4032,8 +4032,6 @@ var ANIVERSARIANTES = [
   var chave = String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
   var santo = (typeof SANTOS !== "undefined" && SANTOS[chave]) || ["Santos do dia", ""];
   var radio = [];
-  radio.push({k:"SANTO DO DIA • " + hoje.getDate() + " DE " + MESES_T[hoje.getMonth()].toUpperCase(),
-    t:santo[0], s:"Rogai por nós!", f:"assets/img/img-016.jpg"});
   radio.push({k:"COMPARTILHE", t:"Indique o aplicativo da Juac",
     s:"Toque e envie aos amigos no WhatsApp", f:"assets/img/img-003.jpg",
     href:"https://wa.me/?text=" + encodeURIComponent("Ouça a Web Rádio Juac, a rádio do coração de Jesus, pelo aplicativo: https://app.webradiojuac.com.br/")});
