@@ -1165,6 +1165,7 @@
 <script src="assets/js/data-04.js"></script>
 <script src="assets/js/data-05.js"></script>
 <script src="assets/js/data-06.js"></script>
+<script src="assets/js/quiz-data.js"></script>
 <script>
 /* Endereço direto do streaming da rádio no servidor da Brascast (o mesmo
    usado pelo player do site oficial). O link antigo do RadiosNet era uma
@@ -2286,26 +2287,6 @@ ligarPainel("locutoresPanel", "locutoresOpen", "locutoresClose", mostrarLocutore
 
 /* Quiz Católico: perguntas de múltipla escolha salvas no aplicativo (offline),
    com correção imediata, explicação, placar final e replay embaralhado */
-var QUIZ_PERGUNTAS = [
-  {cat:"Bíblia", q:"Quantos livros tem a Bíblia católica?", ops:["66 livros","73 livros","70 livros","80 livros"], certa:1, exp:"A Bíblia católica tem 73 livros: 46 do Antigo Testamento e 27 do Novo Testamento."},
-  {cat:"Bíblia", q:"Quem construiu a arca para se salvar do dilúvio?", ops:["Abraão","Moisés","Noé","Davi"], certa:2, exp:"Foi Noé. Deus lhe mandou construir a arca para salvar sua família e os animais (Gênesis 6)."},
-  {cat:"Bíblia", q:"Qual é o primeiro livro da Bíblia?", ops:["Êxodo","Gênesis","Salmos","Mateus"], certa:1, exp:"A Bíblia começa com o Gênesis, que conta a criação do mundo e o começo da história do povo de Deus."},
-  {cat:"Bíblia", q:"Quem recebeu os Dez Mandamentos no alto do Monte Sinai?", ops:["Moisés","Pedro","Paulo","João"], certa:0, exp:"Deus entregou as tábuas da Lei a Moisés no Monte Sinai, como conta o livro do Êxodo."},
-  {cat:"Bíblia", q:"Em que cidade Jesus nasceu?", ops:["Nazaré","Jerusalém","Belém","Cafarnaum"], certa:2, exp:"Jesus nasceu em Belém da Judeia, a cidade do rei Davi, como anunciavam as profecias."},
-  {cat:"Bíblia", q:"Quem batizou Jesus no rio Jordão?", ops:["São Pedro","São João Batista","Santo André","São José"], certa:1, exp:"Quem batizou Jesus foi São João Batista. Na hora do batismo, ouviu-se a voz do Pai e o Espírito Santo desceu como uma pomba."},
-  {cat:"Catequese", q:"Quantos são os sacramentos da Igreja?", ops:["Cinco","Seis","Sete","Dez"], certa:2, exp:"São sete: Batismo, Confirmação (Crisma), Eucaristia, Penitência (Confissão), Unção dos Enfermos, Ordem e Matrimônio."},
-  {cat:"Catequese", q:"Qual é o primeiro sacramento que recebemos?", ops:["Eucaristia","Batismo","Crisma","Matrimônio"], certa:1, exp:"O Batismo é a porta dos sacramentos: por ele nascemos para a vida de Deus e entramos para a Igreja."},
-  {cat:"Catequese", q:"Quais são as três virtudes teologais?", ops:["Prudência, justiça e fortaleza","Fé, esperança e caridade","Humildade, paciência e obediência","Oração, jejum e esmola"], certa:1, exp:"Fé, esperança e caridade são as virtudes teologais: dons de Deus que nos ligam diretamente a Ele."},
-  {cat:"Catequese", q:"Qual oração Jesus mesmo ensinou aos apóstolos?", ops:["Ave-Maria","Salve Rainha","Pai-Nosso","Credo"], certa:2, exp:"O Pai-Nosso foi ensinado pelo próprio Jesus, quando os discípulos pediram: “Senhor, ensina-nos a rezar” (Lc 11, 1)."},
-  {cat:"Santos", q:"Quem é a padroeira do Brasil?", ops:["Nossa Senhora de Fátima","Nossa Senhora Aparecida","Nossa Senhora de Lourdes","Nossa Senhora de Guadalupe"], certa:1, exp:"Nossa Senhora Aparecida, cuja imagem foi encontrada no rio Paraíba em 1717, é a padroeira do Brasil."},
-  {cat:"Santos", q:"Quem foi o primeiro papa da Igreja?", ops:["São Paulo","São João","São Pedro","Santo Agostinho"], certa:2, exp:"São Pedro, o apóstolo a quem Jesus disse: “Tu és Pedro, e sobre esta pedra edificarei a minha Igreja” (Mt 16, 18)."},
-  {cat:"Santos", q:"Santa Teresa de Calcutá dedicou sua vida a cuidar de quem?", ops:["Das crianças órfãs da Europa","Dos mais pobres dos pobres","Dos peregrinos de Roma","Dos doentes de lepra da África"], certa:1, exp:"Madre Teresa serviu os mais pobres dos pobres nas ruas de Calcutá, na Índia, vendo em cada um o próprio Jesus."},
-  {cat:"Liturgia", q:"Qual é a cor litúrgica do Advento e da Quaresma?", ops:["Verde","Branco","Vermelho","Roxo"], certa:3, exp:"O roxo é a cor da espera e da penitência, usada no Advento e na Quaresma, tempos de preparação."},
-  {cat:"Liturgia", q:"O que significa a palavra “Eucaristia”?", ops:["Sacrifício","Ação de graças","Ceia sagrada","Presença real"], certa:1, exp:"Eucaristia vem do grego e significa “ação de graças”: é o agradecimento perfeito da Igreja a Deus Pai, por Jesus."},
-  {cat:"Liturgia", q:"Qual é a maior e mais importante festa dos cristãos?", ops:["Natal","Páscoa","Pentecostes","Corpus Christi"], certa:1, exp:"A Páscoa, a Ressurreição de Jesus, é o coração da fé cristã: “Se Cristo não ressuscitou, vã é a nossa fé” (1Cor 15, 14)."},
-  {cat:"Vida da Igreja", q:"O que é o Advento?", ops:["O tempo de preparação para o Natal","A festa do nascimento de Jesus","Os 40 dias antes da Páscoa","O mês dedicado a Maria"], certa:0, exp:"O Advento são as quatro semanas de espera e preparação para celebrar o Natal do Senhor."},
-  {cat:"Vida da Igreja", q:"Quantos dias dura a Quaresma?", ops:["30 dias","40 dias","50 dias","12 dias"], certa:1, exp:"A Quaresma dura 40 dias, da Quarta-feira de Cinzas até a Semana Santa, lembrando os 40 dias de Jesus no deserto."}
-];
 var quizPanelEl, quizRodada = [], quizIdx = 0, quizAcertos = 0, quizTravado = false;
 function quizEmbaralhar(arr){
   var a = arr.slice();
@@ -2314,15 +2295,25 @@ function quizEmbaralhar(arr){
   }
   return a;
 }
+function quizBlocoDaVez(){
+  var n = 0;
+  try{ n = parseInt(localStorage.getItem("juac-quiz-bloco") || "0", 10) || 0; }catch(e){}
+  return ((n % QUIZ_BLOCOS.length) + QUIZ_BLOCOS.length) % QUIZ_BLOCOS.length;
+}
 function quizInicio(){
   var body = document.getElementById("quizBody");
-  body.innerHTML = '<p class="quiz-intro">Teste o que você sabe sobre a <b>Bíblia, a catequese, os santos, a liturgia e a vida da Igreja</b>. São <b>' + QUIZ_PERGUNTAS.length + ' perguntas</b> de múltipla escolha, com a resposta certa e uma explicaçãozinha a cada pergunta. Tudo salvo aqui no aplicativo: dá para jogar mesmo sem internet.</p>' +
+  var total = QUIZ_BLOCOS.reduce(function(s, b){ return s + b.length; }, 0);
+  var b = quizBlocoDaVez();
+  body.innerHTML = '<p class="quiz-intro">Teste o que você sabe sobre a <b>Bíblia e a catequese</b>. São <b>' + total + ' perguntas</b> de múltipla escolha, divididas em <b>blocos de 100</b> — a cada partida entra um bloco diferente, pra você não enjoar! Cada pergunta tem a resposta certa e uma explicaçãozinha. Tudo salvo aqui no aplicativo: dá para jogar mesmo sem internet.</p>' +
+    '<p class="quiz-intro">Bloco desta partida: <b>' + escHtml(QUIZ_BLOCOS_NOMES[b]) + '</b> (bloco ' + (b + 1) + ' de ' + QUIZ_BLOCOS.length + ')</p>' +
     '<button class="quiz-start" type="button" id="quizComecar">Começar o quiz</button>';
   document.getElementById("quizComecar").addEventListener("click", quizComecar);
   quizPanelEl.querySelector(".box").scrollTop = 0;
 }
 function quizComecar(){
-  quizRodada = quizEmbaralhar(QUIZ_PERGUNTAS).map(function(p){
+  var bloco = quizBlocoDaVez();
+  try{ localStorage.setItem("juac-quiz-bloco", String((bloco + 1) % QUIZ_BLOCOS.length)); }catch(e){}
+  quizRodada = quizEmbaralhar(QUIZ_BLOCOS[bloco]).map(function(p){
     var ordem = quizEmbaralhar(p.ops.map(function(_, i){ return i; }));
     return { cat: p.cat, q: p.q, exp: p.exp,
       ops: ordem.map(function(i){ return p.ops[i]; }),
