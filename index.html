@@ -236,16 +236,16 @@
     mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%)}
   .swipe-row::-webkit-scrollbar{display:none}
   .swipe-row.dragging{cursor:grabbing;scroll-snap-type:none}
-  .swipe-row .round-btn{flex:0 0 94px;scroll-snap-align:start;gap:7px}
-  .swipe-row .round-btn .circle{width:76px;height:76px;border-radius:19px}
-  .swipe-row .round-btn .circle svg{width:40px;height:40px}
-  .swipe-row .rb-pix .circle svg{width:48px;height:48px}
-  .swipe-row .rb-filmes .circle svg{width:50px;height:50px}
+  .swipe-row .round-btn{flex:0 0 72px;scroll-snap-align:start;gap:6px}
+  .swipe-row .round-btn .circle{width:56px;height:56px;border-radius:15px}
+  .swipe-row .round-btn .circle svg{width:30px;height:30px}
+  .swipe-row .rb-pix .circle svg{width:36px;height:36px}
+  .swipe-row .rb-filmes .circle svg{width:38px;height:38px}
   .swipe-row .alarm-badge{left:calc(50% + 13px)}
-  .swipe-row .rb-blog .circle{font-size:34px}
-  .swipe-row .rb-tempo .tempo-ico{font-size:21px}
-  .swipe-row .rb-tempo .tempo-temp{font-size:21px}
-  .swipe-row .round-btn>span:last-child{font-size:12.5px;letter-spacing:-.02em}
+  .swipe-row .rb-blog .circle{font-size:26px}
+  .swipe-row .rb-tempo .tempo-ico{font-size:16px}
+  .swipe-row .rb-tempo .tempo-temp{font-size:16px}
+  .swipe-row .round-btn>span:last-child{font-size:11.5px;letter-spacing:-.02em}
   .swipe-foot{position:relative;display:flex;align-items:center;justify-content:center;
     min-height:20px;padding:0 18px}
   .swipe-dots{display:flex;gap:6px;align-items:center}
@@ -649,15 +649,15 @@
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     z-index:30;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;
     display:flex;flex-direction:column;align-items:center;gap:5px}
-  #mateusinho .ball{width:84px;height:84px;border-radius:50%;background:#dcebf7;
+  #mateusinho .ball{width:64px;height:64px;border-radius:50%;background:#dcebf7;
     border:4px solid #fff;box-shadow:0 12px 26px rgba(6,40,61,.34);display:block;overflow:hidden}
   #mateusinho .ball img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;border-radius:50%}
-  #mateusinho span{font-size:13px;font-weight:800;letter-spacing:.02em;color:#fff;
+  #mateusinho span{font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;
     background:linear-gradient(155deg,var(--navy-2),var(--navy));padding:5px 16px;border-radius:999px;
     box-shadow:0 5px 14px rgba(6,40,61,.32)}
   /* Mateusinho: conversa que responde buscando no Catecismo salvo no aplicativo */
   #mateusChat{position:fixed;right:max(14px,calc(50% - 326px));
-    bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     z-index:31;width:min(348px,calc(100vw - 28px));height:min(500px,calc(100dvh - 150px));
     background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
     display:flex;flex-direction:column;box-shadow:0 20px 44px rgba(6,40,61,.34)}
@@ -772,7 +772,7 @@
   .round-btn>span:last-child{font-size:16px}
   .tarja{padding:16px 16px 12px}
   .tarja-link{gap:16px}
-  .tarja-link img{flex:0 0 46%;width:46%;height:148px;border-radius:16px}
+  .tarja-link img{flex:0 0 46%;width:46%;height:120px;border-radius:14px}
   .tarja-txt small{font-size:12.5px}
   .tarja-txt b{font-size:23px;-webkit-line-clamp:3}
   .tarja-txt span{font-size:15.5px;white-space:normal}
@@ -784,7 +784,7 @@
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   /* Ajuste fino para celular: tudo compacto, nada escondido */
-  .cover-big{width:96px}
+  .cover-big{width:84px}
   .prog-info h2{font-size:22px}
   #playBtn{width:56px;height:56px}
   .eq{margin:9px 0 0}
@@ -795,17 +795,16 @@
   .secretaria-btn b{font-size:16px}
   .socio,.secretaria-btn,.tarja{margin-top:10px}
   .tarja{padding:12px}
-  .tarja-txt b{font-size:20px}
+  .tarja-txt b{font-size:18px}
   .tarja-txt span{font-size:14px}
   .cadastro-cta{margin-top:10px;padding:11px 16px;font-size:15px}
   main{padding-top:12px}
   .brand{margin-bottom:12px}
 
-  /* Contador de ouvintes no cantinho inferior esquerdo */
-  #ouvintes{position:fixed;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;
-    display:none;align-items:center;gap:7px;background:rgba(6,40,61,.88);color:#fff;
-    font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-  #ouvintes .dot{width:8px;height:8px;border-radius:50%;background:#37d67a;flex:none;box-shadow:0 0 0 3px rgba(55,214,122,.25)}
+  /* Contador de ouvintes: discreto, embaixo da previsão do tempo */
+  #ouvintes{display:none;align-items:center;justify-content:flex-end;gap:6px;
+    margin:-4px 20px 8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  #ouvintes .dot{width:7px;height:7px;border-radius:50%;background:#37d67a;flex:none}
 </style>
 </head>
 <body>
@@ -830,6 +829,7 @@
           </button>
         </div>
       </header>
+<div id="ouvintes" role="status"><span class="dot"></span><span id="ouvintesTxt">ouvindo agora</span></div>
 
       <div class="poster" id="poster">
         <div class="top-row">
@@ -1156,8 +1156,7 @@
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite">Chave Pix copiada</div>
-  <div id="ouvintes" role="status"><span class="dot"></span><span id="ouvintesTxt">ouvindo agora</span></div>
-<div id="mateusChat" hidden role="dialog" aria-label="Conversa com o Mateusinho">
+  <div id="mateusChat" hidden role="dialog" aria-label="Conversa com o Mateusinho">
     <div class="mchat-head">
       <img src="assets/img/img-019.jpg" alt="" aria-hidden="true">
       <div class="mh-txt"><b>Mateusinho</b><small>Catequista virtual · respondo com o Catecismo da Igreja</small></div>
@@ -4136,7 +4135,7 @@ var ANIVERSARIANTES = [
     if (row.scrollLeft >= max) {
       row.scrollTo({left:0, behavior:"smooth"});
     } else {
-      row.scrollBy({left:98, behavior:"smooth"});
+      row.scrollBy({left:76, behavior:"smooth"});
     }
   }, 2600);
 })();
