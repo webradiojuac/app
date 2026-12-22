@@ -869,10 +869,6 @@
           <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M10.4 13.1v4.6l4-2.3z" fill="#ffd94d" stroke="none"/></svg></span>
           <span>Programação</span>
         </button>
-        <button class="round-btn rb-alarm rb-foto" id="alarmOpen" type="button" aria-label="Despertador: escolher a hora que a rádio começa a tocar">
-          <span class="circle"><img src="assets/img/img-005.jpg" alt="" aria-hidden="true"></span><span class="alarm-badge" id="alarmBadge" hidden></span>
-          <span>Despertador</span>
-        </button>
         <button class="round-btn rb-liturgia rb-foto" type="button" id="liturgiaOpen" aria-label="Liturgia diária: leituras da missa de cada dia, salvas no aplicativo">
           <span class="circle"><img src="assets/img/img-006.jpg" alt="" aria-hidden="true"></span>
           <span>Liturgia</span>
@@ -1092,23 +1088,6 @@
       </div>
       <div id="weatherDays"><div class="w-day"><span class="d-name">Hoje</span><span class="d-ico" aria-hidden="true">☂︎</span><span class="d-rain">31%</span><span class="d-temps">26° / 38°</span></div><div class="w-day"><span class="d-name">sábado</span><span class="d-ico" aria-hidden="true">☂︎</span><span class="d-rain">12%</span><span class="d-temps">26° / 37°</span></div><div class="w-day"><span class="d-name">domingo</span><span class="d-ico" aria-hidden="true">☂︎</span><span class="d-rain">10%</span><span class="d-temps">25° / 37°</span></div><div class="w-day"><span class="d-name">segunda</span><span class="d-ico" aria-hidden="true">☁︎</span><span class="d-rain">2%</span><span class="d-temps">24° / 37°</span></div><div class="w-day"><span class="d-name">terça</span><span class="d-ico" aria-hidden="true">☁︎</span><span class="d-rain">12%</span><span class="d-temps">24° / 36°</span></div></div>
       <p class="w-updated" id="weatherUpdated">Atualizado em 18/12/2026 às 22h30</p>
-    </div>
-  </div>
-  <div id="alarmPanel" hidden role="dialog" aria-modal="true" aria-label="Despertador">
-    <div class="box">
-      <button id="alarmClose" type="button" aria-label="Fechar">✕</button>
-      <div class="head">
-        <div class="clock" aria-hidden="true"><img src="assets/img/img-018.jpg" alt=""></div>
-        <div>
-          <h3>Despertador</h3>
-          <p>A rádio começa a tocar sozinha na hora que você escolher.</p>
-        </div>
-      </div>
-      <div class="controls">
-        <input type="time" id="alarmTime" aria-label="Horário do despertador">
-        <button id="alarmBtn" type="button">Ativar</button>
-      </div>
-      <p class="status" id="alarmStatus" role="status" aria-live="polite"></p>
     </div>
   </div>
   <div id="secretariaPanel" hidden role="dialog" aria-modal="true" aria-label="Secretária Eletrônica da Rádio">
@@ -1507,107 +1486,13 @@ document.getElementById("copyPix").addEventListener("click", copiarChavePix);
 var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 
 
-/* Despertador: na hora escolhida, com o aplicativo aberto, a rádio toca */
-var alarmeHora = null;
-var alarmeTocou = "";
-var alarmBtn = document.getElementById("alarmBtn");
-var alarmTime = document.getElementById("alarmTime");
-var alarmStatus = document.getElementById("alarmStatus");
-var alarmPanel = document.getElementById("alarmPanel");
-var alarmBadge = document.getElementById("alarmBadge");
-/* O horário fica guardado no próprio aparelho, pra não perder ao fechar e reabrir */
-var ALARME_CHAVE = "juac-despertador";
-function salvarAlarme(){ try{ localStorage.setItem(ALARME_CHAVE, alarmeHora); }catch(e){} }
-function esquecerAlarme(){ try{ localStorage.removeItem(ALARME_CHAVE); }catch(e){} }
-function lerAlarme(){ try{ return localStorage.getItem(ALARME_CHAVE); }catch(e){ return null; } }
-document.getElementById("alarmOpen").addEventListener("click", function(){
-  alarmPanel.hidden = false;
-});
-document.getElementById("alarmClose").addEventListener("click", function(){
-  alarmPanel.hidden = true;
-});
-alarmPanel.addEventListener("click", function(e){
-  if (e.target === alarmPanel) alarmPanel.hidden = true;
-});
+/* Tecla Esc fecha os painéis principais */
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
-  alarmPanel.hidden = true;
   weatherPanel.hidden = true;
   progPanel.hidden = true;
   soonPanel.hidden = true;
 });
-alarmBtn.addEventListener("click", function(){
-  if (alarmeHora){
-    alarmeHora = null;
-    esquecerAlarme();
-    alarmBtn.textContent = "Ativar";
-    alarmBtn.classList.remove("cancel");
-    alarmTime.disabled = false;
-    alarmBadge.hidden = true;
-    alarmStatus.textContent = "";
-    return;
-  }
-  if (!alarmTime.value){
-    alarmStatus.textContent = "Escolha um horário primeiro.";
-    alarmTime.focus();
-    return;
-  }
-  alarmeHora = alarmTime.value;
-  alarmeTocou = "";
-  salvarAlarme();
-  alarmBtn.textContent = "Cancelar";
-  alarmBtn.classList.add("cancel");
-  alarmTime.disabled = true;
-  alarmBadge.textContent = alarmeHora;
-  alarmBadge.hidden = false;
-  var agora = new Date();
-  var atual = String(agora.getHours()).padStart(2,"0") + ":" + String(agora.getMinutes()).padStart(2,"0");
-  var quando = alarmeHora > atual ? "hoje" : "amanhã";
-  alarmStatus.textContent = "Despertador ligado para " + quando + " às " + alarmeHora +
-    ". Deixe o aplicativo aberto para a rádio tocar na hora.";
-});
-/* Ao reabrir o aplicativo, restaura sozinho o despertador que estava guardado */
-(function(){
-  var salvo = lerAlarme();
-  if (!salvo || !/^\d{2}:\d{2}$/.test(salvo)) return;
-  alarmeHora = salvo;
-  alarmeTocou = "";
-  alarmTime.value = salvo;
-  alarmTime.disabled = true;
-  alarmBtn.textContent = "Cancelar";
-  alarmBtn.classList.add("cancel");
-  alarmBadge.textContent = salvo;
-  alarmBadge.hidden = false;
-  var agora = new Date();
-  var atual = String(agora.getHours()).padStart(2,"0") + ":" + String(agora.getMinutes()).padStart(2,"0");
-  var quando = salvo > atual ? "hoje" : "amanhã";
-  alarmStatus.textContent = "Despertador ligado para " + quando + " às " + salvo +
-    ". Deixe o aplicativo aberto para a rádio tocar na hora.";
-})();
-setInterval(function(){
-  if (!alarmeHora) return;
-  var agora = new Date();
-  var atual = String(agora.getHours()).padStart(2,"0") + ":" + String(agora.getMinutes()).padStart(2,"0");
-  var marca = agora.toDateString() + " " + alarmeHora;
-  if (atual === alarmeHora && alarmeTocou !== marca){
-    alarmeTocou = marca;
-    alarmeHora = null;
-    esquecerAlarme();
-    alarmBtn.textContent = "Ativar";
-    alarmBtn.classList.remove("cancel");
-    alarmTime.disabled = false;
-    alarmBadge.hidden = true;
-    if (navigator.vibrate) navigator.vibrate([400,200,400,200,400]);
-    alarmStatus.textContent = "Bom dia! O despertador tocou — ligando a Web Rádio Juac…";
-    mostrarToast("Despertador: ligando a rádio");
-    window.scrollTo(0,0);
-    if (!tocando){
-      ligarRadio(function(){
-        alarmStatus.textContent = "O despertador tocou! Toque no botão de play para ouvir a rádio.";
-      });
-    }
-  }
-}, 1000);
 
 /* Previsão do tempo (Open-Meteo, gratuita e sem chave) */
 var CLIMA = {
