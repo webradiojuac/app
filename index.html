@@ -4062,16 +4062,7 @@ var ANIVERSARIANTES = [
   }
   radio.push({k:"SEJA SÓCIO", t:"Ajude a Juac a evangelizar",
     s:"Toque e faça seu cadastro de sócio", f:"assets/img/img-077.jpg", acao:"cadastro"});
-  var noticias = [];
-  if (typeof NOTICIAS_DATA !== "undefined"){
-    for (var n = 0; n < NOTICIAS_DATA.length && noticias.length < 5; n++){
-      if (NOTICIAS_DATA[n].foto)
-        noticias.push({k:"NOTÍCIA • " + (NOTICIAS_DATA[n].fonte || ""), t:NOTICIAS_DATA[n].titulo,
-          s:"Toque para ler as notícias", f:NOTICIAS_DATA[n].foto, acao:"noticias"});
-    }
-  }
-  var itens = [], max = Math.max(radio.length, noticias.length);
-  for (var i = 0; i < max; i++){ if (radio[i]) itens.push(radio[i]); if (noticias[i]) itens.push(noticias[i]); }
+  var itens = radio;
   if (!itens.length) return;
   dots.innerHTML = itens.map(function(){ return "<i></i>"; }).join("");
   var idx = 0, pausaAte = 0, atual = null;
