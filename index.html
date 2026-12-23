@@ -1339,10 +1339,13 @@ function capaDoPrograma(p){
     return "assets/img/santa-missa-cancao-nova.jpg";
  if (p[2] === "Santa Missa" && p[3].indexOf("Rede Vida") === 0)
   return "assets/img/santa-missa-rede-vida.jpg";
+ if (p[2] === "Santa Missa" && p[3].indexOf("TV Evangelizar") === 0)
+  return "assets/img/santa-missa-tv-evangelizar.jpg";
   return CAPAS[p[2]] || null;
 }
 /* Foto do locutor no quadradinho grande do cartão "No ar" (o fundo do
    cartão continua sendo o estúdio). Nas exceções, o quadradinho mostra a
+   
    imagem devocional: Jesus Misericordioso na Hora da Misericórdia e
    Nossa Senhora das Graças no Maria Passa à Frente, mantendo o nome de
    quem apresenta. Nos programas sem locutor da casa, o quadradinho
