@@ -1335,6 +1335,8 @@ var CAPAS = {
 function capaDoPrograma(p){
   if (p[2] === "Música e Fé" && p[3].indexOf("Juliana") === 0)
     return "assets/img/img-043.jpg";
+  if (p[2] === "Santa Missa" && p[3].indexOf("Canção Nova") === 0)
+    return "assets/img/santa-missa-cancao-nova.jpg";
   return CAPAS[p[2]] || null;
 }
 /* Foto do locutor no quadradinho grande do cartão "No ar" (o fundo do
