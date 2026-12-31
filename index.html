@@ -770,7 +770,7 @@
     <section>
       <header class="brand">
         <div class="mark">
-          <img src="assets/img/img-003.jpg" alt="Logo da Web Rádio Juac: carinha amarela de óculos escuros e fone sobre céu azul">
+          <img src="assets/img/img-017.jpg" alt="Logo da Web Rádio Juac: carinha amarela de óculos escuros e fone sobre céu azul">
         </div>
         <div class="name">
           <small>Web Rádio</small>
@@ -906,10 +906,10 @@
 
       <div class="tarja" aria-label="Destaques da Web Rádio Juac">
         <a class="tarja-link" id="tarjaLink" href="#" rel="noopener">
-          <img id="tarjaFoto" src="assets/img/img-003.jpg" alt="">
+          <img id="tarjaFoto" src="assets/img/img-017.jpg" alt="">
           <span class="tarja-txt">
-            <small id="tarjaKicker">COMPARTILHE</small>
-            <b id="tarjaTitulo">Indique o aplicativo da Juac</b>
+            <small id="tarjaKicker">GRUPO DE ORAÇÃO</small>
+            <b id="tarjaTitulo">Anjos da Misericórdia</b>
             <span id="tarjaSub"></span>
           </span>
         </a>
@@ -2357,7 +2357,7 @@ function quizResponder(escolha){
 }
 function quizFim(){
   var total = quizRodada.length, pct = Math.round(quizAcertos / total * 100), msg;
-  if (pct >= 90) msg = "Uau, você conhece muito bem a nossa fé! Continue assim, firme na caminhada — e compartilhe esse tesouro com quem você ama.";
+  if (pct >= 90) msg = "Uau, você conhece muito bem a nossa fé! Continue assim, firme na caminhada — e GRUPO DE ORAÇÃO esse tesouro com quem você ama.";
   else if (pct >= 70) msg = "Muito bem! Você tem uma base bonita da fé. Continue lendo a Bíblia e o Catecismo que vai longe!";
   else if (pct >= 50) msg = "Bom caminho! Você já sabe bastante coisa — e cada pergunta foi uma chance de aprender um pouquinho mais. Que tal jogar de novo?";
   else if (pct >= 30) msg = "Valeu por jogar! Aprender a fé é uma caminhada de todo dia: uma leitura da Bíblia aqui, uma missa ali, e a gente vai crescendo. Tente de novo!";
@@ -3036,7 +3036,7 @@ var SANTOS = {
 var ANIVERSARIANTES = [
   {nome:"Cleidimar Caboclo", foto:"https://minharadioonline.net/contents/184/albums/3db47e27b922a239ae5b587786405d8d_184_17987330660.webp", cidade:"Caboclo-PE", dia:6, mes:1}, {nome:"Dona Lúcia", foto:"https://minharadioonline.net/contents/184/albums/3db47e27b922a239ae5b587786405d8d_184_17987330661.webp", cidade:"Petrolina-PE", dia:28, mes:1}
 ];
-/* Tarja de destaques da tela inicial: passa sozinha a cada 6 segundos,
+/* Tarja de destaques da tela inicial: passa sozinha a cada 3 segundos,
    intercalando coisas da rádio com notícias com foto. O toque abre o
    destino de cada item (cadastro, notícias ou link). */
 (function(){
@@ -3050,9 +3050,7 @@ var ANIVERSARIANTES = [
   var chave = String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
   var santo = (typeof SANTOS !== "undefined" && SANTOS[chave]) || ["Santos do dia", ""];
   var radio = [];
-  radio.push({k:"COMPARTILHE", t:"Indique o aplicativo da Juac",
-    s:"Toque e envie aos amigos no WhatsApp", f:"assets/img/img-003.jpg",
-    href:"https://wa.me/?text=" + encodeURIComponent("Ouça a Web Rádio Juac, a rádio do coração de Jesus, pelo aplicativo: https://app.webradiojuac.com.br/")});
+  
 
   radio.push({k:"GRUPO DE ORAÇÃO", t:"Anjos da Misericórdia",
     s:"Terça, 19h30 na igreja • 20h ao vivo na rádio", f:"assets/img/img-017.jpg",
