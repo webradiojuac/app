@@ -1343,7 +1343,7 @@ function atualizarNoAr(){
   document.getElementById("posterHost").textContent =
     locutor ? "Com " + locutor[1] : a[3] && a[3] !== "Reprise" ? "Com " + a[3] : "";
   document.getElementById("posterWhen").textContent =
-    "Começou às " + fmt(a[0], a[1]) + " • A seguir, " + p[2] + " às " + fmt(p[0], p[1]);
+    "Começou às " + fmt(a[0], a[1]) ;
   document.getElementById("nextProg").textContent =
     "A seguir: " + p[2] + " às " + fmt(p[0], p[1]);
 }
