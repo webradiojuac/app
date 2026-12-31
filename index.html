@@ -3102,13 +3102,13 @@ var ANIVERSARIANTES = [
     setTimeout(function(){ pintar(); link.classList.remove("trocando"); }, 230);
   }
   link.addEventListener("click", function(e){
-    pausaAte = Date.now() + 12000;
+    pausaAte = Date.now() + 3000;
     if (!atual) return;
     if (atual.acao === "cadastro"){ e.preventDefault(); var b = document.getElementById("cadastroOpen"); if (b) b.click(); }
     else if (atual.acao === "noticias"){ e.preventDefault(); var nb = document.getElementById("noticiasOpen"); if (nb) nb.click(); }
     else if (!atual.href){ e.preventDefault(); }
   });
-  link.addEventListener("pointerdown", function(){ pausaAte = Date.now() + 12000; }, {passive:true});
+  link.addEventListener("pointerdown", function(){ pausaAte = Date.now() + 3000; }, {passive:true});
   var cta = document.getElementById("cadastroCta");
   if (cta) cta.addEventListener("click", function(){ var b = document.getElementById("cadastroOpen"); if (b) b.click(); });
   var arrX = null, arrastou = false;
@@ -3120,7 +3120,7 @@ var ANIVERSARIANTES = [
       arrastou = true;
       mostrar(idx + (dx < 0 ? 1 : -1));
       arrX = e.clientX;
-      pausaAte = Date.now() + 12000;
+      pausaAte = Date.now() + 3000;
     }
   }, {passive:true});
   link.addEventListener("pointerup", function(){ arrX = null; }, {passive:true});
@@ -3128,7 +3128,7 @@ var ANIVERSARIANTES = [
     if (arrastou){ e.preventDefault(); e.stopPropagation(); arrastou = false; }
   }, true);
   mostrar(0);
-  setInterval(function(){ if (Date.now() < pausaAte || document.hidden) return; mostrar(idx + 1); }, 6000);
+  setInterval(function(){ if (Date.now() < pausaAte || document.hidden) return; mostrar(idx + 1); }, 3000);
 })();
 
 
